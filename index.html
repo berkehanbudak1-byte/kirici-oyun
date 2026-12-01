@@ -155,6 +155,10 @@ h1{margin:0;font-size:26px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);line-h
 .linkbox{width:100%;min-height:48px;border-radius:12px;border:2px solid #c7d2fe;padding:8px;font-size:13px;word-break:break-all;background:#fff}
 .banner{background:#fef3c7;border-radius:16px;padding:10px 14px;margin-bottom:12px;font-weight:800;text-align:center}
 .hide{display:none!important}
+.sw{position:relative}
+.kbin{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;font-size:16px;cursor:pointer;z-index:2;caret-color:transparent;background:transparent}
+.sw:focus-within .slots{outline:3px solid var(--c2);outline-offset:2px}
+.overlay{overflow:auto}.fcard{margin:auto}.cardpre{user-select:text;-webkit-user-select:text}
 .sonrow{display:flex;gap:8px;margin-top:8px}.sonrow .big{margin:0}.pay{background:linear-gradient(#0ea5e9,#0369a1);flex:0 0 36%}
 .cardpre{white-space:pre-wrap;background:#f5f3ff;border-radius:16px;padding:12px;font-size:17px;line-height:1.4;text-align:left;margin:10px 0;word-break:break-word}
 .par{font-size:14px;line-height:1.45}.par ul{margin:4px 0 8px;padding-left:20px}.par p{margin:6px 0}
@@ -275,7 +279,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
    <div class="card machine">
     <h2>🎛️ Makine</h2>
     <div class="mbox" id="mbox">⚙️</div>
-    <div class="slots active" id="girisSlots"></div>
+    <div class="sw"><div class="slots active" id="girisSlots"></div><input class="kbin" id="kbGiris" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Makineye sayı yaz" value=" "></div>
     <div class="msg" id="mMsg">Aşağıdan sayılara dokun, makineye koy!</div>
     <div class="row">
      <button class="big del" id="sil">⌫ Sil</button>
@@ -290,7 +294,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     <div class="label">Sandığın kilidi şu sayıları istiyor (makineden çıkan sayılar):</div>
     <div class="slots" id="hedef"></div>
     <div class="label">Makineye hangi sayıları koymalısın? Buraya yaz:</div>
-    <div class="slots" id="tahminSlots"></div>
+    <div class="sw"><div class="slots" id="tahminSlots"></div><input class="kbin" id="kbTahmin" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Sandık için sayı yaz" value=" "></div>
     <div class="msg" id="sMsg"></div>
     <div class="row">
      <button class="big hint" id="ipucu">💡 İpucu</button>
@@ -305,7 +309,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     <div class="label">2) Sandık kaç sayılı olsun?</div>
     <div class="chips" id="boyChips"></div>
     <div class="label">3) Sandığın gizli sayılarını yaz:</div>
-    <div class="slots active" id="yapSlots"></div>
+    <div class="sw"><div class="slots active" id="yapSlots"></div><input class="kbin" id="kbYap" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Gizli sayıları yaz" value=" "></div>
     <div class="row"><button class="big del" id="yapSil">⌫ Sil</button><button class="big open" id="yapUret">🔗 Bağlantı Yap</button></div>
     <div id="yapSonuc" class="hide" style="margin-top:10px">
      <div class="label">Bu bağlantıyı arkadaşlarına, ailene veya sınıfa gönder:</div>
@@ -317,7 +321,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
    <div class="card" id="kPad">
     <h2>🔢 Sayılar</h2>
     <div class="pad" id="pad"></div>
-    <div class="label" style="font-size:13px">Yazmak istediğin kutuya dokun, sonra sayıya bas.</div>
+    <div class="label" style="font-size:13px">Kutuya dokunursan telefonun sayı klavyesi açılır; ya da aşağıdaki düğmelere bas.</div>
     <div class="kbd">⌨️ Klavye: 0–9 yaz · Backspace sil · Enter çalıştır / aç · Tab kutu değiştir</div>
    </div>
   </div>
@@ -370,6 +374,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
   <div class="label">Kartta kişisel bilgi yok; yalnızca sonucun ve oyun bağlantısı var.</div>
   <div class="cardpre" id="pMetin"></div>
   <div class="msg" id="pMsg"></div>
+  <button class="big pay" id="pSistem" style="width:100%;margin-bottom:8px;flex:none" hidden>📲 Paylaş Menüsünü Aç</button>
   <div class="row"><button class="big run" id="pKopyala">📋 Sonucu Kopyala</button><a class="big open" id="pWa" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center">💬 WhatsApp'ta Paylaş</a></div>
   <button class="big del" id="pKapat" style="width:100%;margin-top:8px;min-height:48px;font-size:15px">Kapat</button>
  </div>
@@ -704,7 +709,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     if (!o) return;
     var d = {}; for (var q in o) d[q] = o[q]; d.url = siteUrl(o.tur); sonMetin = shareText(d);
     $('pMetin').textContent = sonMetin; mesaj('pMsg', '');
-    $('pWa').href = 'https://wa.me/?text=' + encodeURIComponent(sonMetin); $('paylas').classList.remove('hide');
+    $('pWa').href = 'https://wa.me/?text=' + encodeURIComponent(sonMetin); $('pSistem').hidden = !(navigator.share); $('paylas').classList.remove('hide');
   }
   function sandikAc() {
     if (tahmin.length !== L.n) { mesaj('sMsg', 'Sandık için ' + L.n + ' sayı yaz!'); return; }
@@ -750,8 +755,17 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
   }
   function kopyala(metin, id) {
     function bitti() { mesaj(id, '📋 Kopyalandı!'); }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(metin).then(bitti, function () { mesaj(id, 'Kopyalanamadı, bağlantıyı elle seç.'); });
-    else mesaj(id, 'Kopyalanamadı, bağlantıyı elle seç.');
+    function yedek() {
+      try {
+        var t = document.createElement('textarea'); t.value = metin; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0;font-size:16px';
+        document.body.appendChild(t); t.select(); t.setSelectionRange(0, 99999);
+        var ok = document.execCommand('copy'); t.remove();
+        if (ok) { bitti(); return; }
+      } catch (e) {}
+      try { var m = $('pMetin'); if (m) { var r = document.createRange(); r.selectNodeContents(m); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } } catch (e2) {}
+      mesaj(id, 'Otomatik kopyalanamadı: metin seçildi, basılı tutup "Kopyala"yı seç.');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(metin).then(bitti, yedek); else yedek();
   }
   function sifirlaTum() {
     durum = { yildiz: {}, cozuldu: {}, harcanan: 0, gunluk: { son: '', seri: 0, enIyi: 0, bitenTarih: '' } };
@@ -761,13 +775,13 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
   /* Klavye: 0-9 yaz, Backspace sil, Enter çalıştır/aç, Tab kutu değiştir, Esc kapat */
   function klavye(e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    var tag = (e.target && e.target.tagName) || '';
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    var tag = (e.target && e.target.tagName) || '', kb = !!(e.target && e.target.classList && e.target.classList.contains('kbin'));
+    if (!kb && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT')) return;
     if (!$('paylas').classList.contains('hide')) { if (e.key === 'Escape') $('paylas').classList.add('hide'); return; }
     if (!$('final').classList.contains('hide')) { if (e.key === 'Escape') $('final').classList.add('hide'); return; }
-    if (/^[0-9]$/.test(e.key)) { sayiEkle(+e.key); e.preventDefault(); return; }
-    if (e.key === 'Backspace') { aktifListe().pop(); cizSlotlar(); e.preventDefault(); return; }
-    if (e.key === 'Tab' && aktif !== 'yap') { aktif = aktif === 'giris' ? 'tahmin' : 'giris'; cizSlotlar(); e.preventDefault(); return; }
+    if (!kb && /^[0-9]$/.test(e.key)) { sayiEkle(+e.key); e.preventDefault(); return; }
+    if (!kb && e.key === 'Backspace') { aktifListe().pop(); cizSlotlar(); e.preventDefault(); return; }
+    if (e.key === 'Tab' && aktif !== 'yap') { aktif = aktif === 'giris' ? 'tahmin' : 'giris'; cizSlotlar(); if (kb) kbOdak(aktif); e.preventDefault(); return; }
     if (e.key === 'Enter' && tag !== 'BUTTON') {
       e.preventDefault();
       if (aktif === 'yap') yapUret(); else if (aktif === 'giris') calistir(); else if (!$('ac').disabled) sandikAc();
@@ -775,7 +789,23 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     }
   }
 
+  /* Görünmez sayısal giriş: dokununca telefonun sayı klavyesi açılır. Değer her zaman " " tutulur;
+     boşalırsa Backspace basılmış demektir. */
+  function kbBagla(id, grup) {
+    var inp = $(id); if (!inp) return;
+    inp.addEventListener('focus', function () { aktif = grup; cizSlotlar(); });
+    inp.addEventListener('pointerdown', function () { aktif = grup; cizSlotlar(); });
+    inp.addEventListener('input', function () {
+      aktif = grup; var v = inp.value;
+      if (v.length === 0) { aktifListe().pop(); cizSlotlar(); }
+      else { var r = v.replace(/\D/g, ''); for (var i = 0; i < r.length; i++) sayiEkle(+r.charAt(i)); }
+      inp.value = ' ';
+    });
+  }
+  function kbOdak(grup) { var f = $(grup === 'giris' ? 'kbGiris' : grup === 'tahmin' ? 'kbTahmin' : 'kbYap'); if (f) f.focus(); }
+
   function kur() {
+    kbBagla('kbGiris', 'giris'); kbBagla('kbTahmin', 'tahmin'); kbBagla('kbYap', 'yap');
     var pad = $('pad');
     for (var d = 0; d <= 9; d++) {
       (function (d) {
@@ -799,6 +829,10 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     $('paylasBtn').onclick = function () { paylasAc(sonSonuc); };
     $('pKapat').onclick = function () { $('paylas').classList.add('hide'); };
     $('pKopyala').onclick = function () { kopyala(sonMetin, 'pMsg'); };
+    $('pSistem').onclick = function () {
+      if (!navigator.share) return;
+      navigator.share({ text: sonMetin }).then(function () { mesaj('pMsg', '✅ Paylaşıldı!'); }, function (e) { if (!e || e.name !== 'AbortError') mesaj('pMsg', 'Paylaşım açılamadı; kopyala düğmesini dene.'); });
+    };
     $('fBastan').onclick = function () { $('final').classList.add('hide'); modGoster('seviye'); baslat(LEVELS[0], 'seviye'); };
     document.querySelectorAll('#modlar .tab').forEach(function (b) {
       b.onclick = function () {
