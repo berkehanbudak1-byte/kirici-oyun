@@ -1,1030 +1,300 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0e0b">
-<meta name="color-scheme" content="dark">
-<meta name="description" content="Kırıcı: program karakterleri nasıl çeviriyor? Sınamalarla kuralı bul ve kilidi aç. Çevrimdışı eğitim bulmacası.">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Kırıcı">
+<meta name="theme-color" content="#7c3aed">
+<title>Sihirli Makine</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Kırıcı</title>
 <style>
-:root {
-  --bg: #0a0e0b;
-  --panel: #101711;
-  --cukur: #070b08;
-  --sinir: #1f3327;
-  --metin: #c8f5d5;
-  --soluk: #7aa38a;
-  --vurgu: #3ddc84;
-  --vurgu-koyu: #052a14;
-  --uyari: #ffb020;
-  --hata: #ff5d6c;
-  --bilgi: #7fd7ff;
-  --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html, body { margin: 0; background: var(--bg); color: var(--metin); }
-body {
-  font-family: var(--sans);
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow-x: hidden;
-  -webkit-tap-highlight-color: transparent;
-}
-button, input { font: inherit; }
-button { touch-action: manipulation; }
-button:disabled { opacity: .45; cursor: not-allowed; }
-button:focus-visible, input:focus-visible, summary:focus-visible {
-  outline: 2px solid var(--vurgu);
-  outline-offset: 2px;
-}
-.sr {
-  position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip: rect(0 0 0 0); white-space: nowrap;
-}
-.uyg {
-  max-width: 560px;
-  margin: 0 auto;
-  padding: calc(12px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
-}
-
-/* Üst bilgi */
-.ust { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.ust > .logo { min-width: 0; }
-.logo {
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: 22px;
-  letter-spacing: .14em;
-  color: var(--vurgu);
-  text-shadow: 0 0 14px rgba(61, 220, 132, .35);
-}
-.logo small {
-  display: block;
-  font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: .02em;
-  color: var(--soluk);
-  text-shadow: none;
-}
-.sayac { display: flex; gap: 8px; flex-shrink: 0; }
-.sayac div {
-  background: var(--panel);
-  border: 1px solid var(--sinir);
-  border-radius: 10px;
-  padding: 6px 10px;
-  text-align: center;
-  min-width: 74px;
-}
-.sayac span { display: block; font-size: 11px; color: var(--soluk); }
-.sayac b { font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--metin); }
-
-/* Seviye gezgini */
-.seviyeler { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 14px 0 0; }
-.seviyeler button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-width: 0;
-  min-height: 56px;
-  padding: 4px 2px;
-  border-radius: 10px;
-  border: 1px solid var(--sinir);
-  background: var(--panel);
-  color: var(--metin);
-  cursor: pointer;
-}
-.seviyeler button b { font-family: var(--mono); font-size: 16px; }
-.seviyeler button small {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 10.5px;
-  color: var(--soluk);
-}
-.seviyeler button.tamam { border-color: rgba(61, 220, 132, .45); }
-.seviyeler button[aria-current="step"] {
-  border-color: var(--vurgu);
-  box-shadow: inset 0 0 0 1px var(--vurgu);
-}
-.seviyeler button[aria-current="step"] b { color: var(--vurgu); }
-
-/* Kartlar */
-.kart {
-  background: var(--panel);
-  border: 1px solid var(--sinir);
-  border-radius: 12px;
-  padding: 12px;
-  margin-top: 12px;
-  min-width: 0;
-}
-.kart h2 {
-  margin: 0 0 8px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--soluk);
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 8px;
-}
-.gorev { border-left: 3px solid var(--vurgu); }
-.gorev-metin {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--metin);
-  overflow-wrap: anywhere;
-}
-.ders { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--soluk); overflow-wrap: anywhere; }
-.not { margin: 8px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--soluk); overflow-wrap: anywhere; }
-.sayi {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--bilgi);
-}
-
-/* Kilit ve açık konumlar: 8 hücreli ızgara */
-.hex, .acik {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 5px;
-}
-.hex span, .acik span {
-  font-family: var(--mono);
-  text-align: center;
-  background: var(--cukur);
-  border: 1px solid var(--sinir);
-  border-radius: 8px;
-  padding: 5px 0 6px;
-  font-size: 15px;
-  color: var(--metin);
-  min-width: 0;
-}
-.hex small, .acik small {
-  display: block;
-  font-size: 9px;
-  line-height: 1.2;
-  color: var(--soluk);
-}
-.acik-harf { color: var(--bilgi) !important; border-color: rgba(127, 215, 255, .45) !important; }
-
-/* Terminal: sınama günlüğü */
-.terminal {
-  height: clamp(150px, 28vh, 230px);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  background: var(--cukur);
-  border: 1px solid var(--sinir);
-  border-radius: 10px;
-  padding: 10px;
-  font-family: var(--mono);
-  font-size: 13.5px;
-  line-height: 1.5;
-}
-.satir { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
-.satir.soluk { color: var(--soluk); }
-.satir.girdi { color: #e8fff0; }
-.satir.ok { color: var(--vurgu); }
-.satir.hata { color: var(--hata); }
-.satir.uyari { color: var(--uyari); }
-.satir.ipucu { color: var(--uyari); }
-.satir.bilgi { color: var(--bilgi); }
-
-/* Formlar ve düğmeler */
-.satir-giris { display: flex; gap: 8px; margin-top: 10px; }
-.satir-giris input {
-  flex: 1;
-  min-width: 0;
-  min-height: 48px;
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid var(--sinir);
-  background: var(--cukur);
-  color: var(--metin);
-  font-family: var(--mono);
-  font-size: 18px;
-  letter-spacing: .2em;
-}
-.satir-giris input::placeholder { color: #3e5a48; letter-spacing: .02em; font-size: 14px; }
-.satir-giris input:disabled { opacity: .5; }
-.birincil {
-  min-height: 48px;
-  min-width: 96px;
-  padding: 0 16px;
-  border-radius: 10px;
-  border: 0;
-  background: var(--vurgu);
-  color: var(--vurgu-koyu);
-  font-weight: 700;
-  letter-spacing: .04em;
-  cursor: pointer;
-}
-.ikincil {
-  min-height: 46px;
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid var(--sinir);
-  background: var(--panel);
-  color: var(--metin);
-  cursor: pointer;
-}
-.tam { width: 100%; display: block; margin-top: 12px; }
-.link {
-  min-height: 44px;
-  padding: 0 8px;
-  border: 0;
-  background: none;
-  color: var(--soluk);
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-/* Konum denetimi: her konum için çıktı, kilit ve işaret */
-.isaretler {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 5px;
-  margin-top: 10px;
-}
-.isaret {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  min-width: 0;
-  padding: 6px 0 5px;
-  background: var(--cukur);
-  border: 1px solid var(--sinir);
-  border-radius: 8px;
-  font-family: var(--mono);
-}
-.isaret span { display: block; text-align: center; white-space: nowrap; }
-.isaret .ch { font-size: 17px; line-height: 1.2; color: var(--metin); }
-.isaret .oh, .isaret .kh { font-size: 10.5px; line-height: 1.3; color: var(--soluk); }
-.isaret .mk { font-size: 17px; font-weight: 700; line-height: 1.2; color: var(--soluk); }
-.isaret.dogru { border-color: rgba(61, 220, 132, .6); }
-.isaret.dogru .mk { color: var(--vurgu); }
-.isaret.yanlis { border-color: rgba(255, 93, 108, .55); }
-.isaret.yanlis .mk { color: var(--hata); }
-
-/* ASCII tablosu */
-details.kart > summary {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--soluk);
-  list-style: none;
-}
-details.kart > summary::-webkit-details-marker { display: none; }
-details.kart > summary::after {
-  content: "\25BE";
-  margin-left: auto;
-  padding-left: 8px;
-  color: var(--soluk);
-  transition: transform .15s;
-}
-details.kart[open] > summary { margin-bottom: 4px; }
-details.kart[open] > summary::after { transform: rotate(180deg); }
-.ascii {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
-  gap: 5px;
-  margin-top: 6px;
-}
-.ascii span {
-  font-family: var(--mono);
-  text-align: center;
-  background: var(--cukur);
-  border: 1px solid var(--sinir);
-  border-radius: 8px;
-  padding: 5px 0 6px;
-  line-height: 1.25;
-}
-.ascii b { display: block; font-size: 12px; font-weight: 600; color: var(--soluk); }
-.ascii i { display: block; font-style: normal; font-size: 17px; color: var(--metin); }
-
-/* Söküm */
-.sokum-pre {
-  margin: 8px 0 0;
-  padding: 10px;
-  border-radius: 8px;
-  background: var(--cukur);
-  color: #b7f0c9;
-  font-family: var(--mono);
-  font-size: 13px;
-  line-height: 1.55;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.sokum-pre.kilitli { color: var(--soluk); font-style: italic; }
-
-.alt { margin-top: 12px; }
-.altbilgi {
-  margin: 14px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--soluk);
-  text-align: center;
-}
+:root{--c1:#38bdf8;--c2:#6366f1;--ink:#1e1b4b;--card:#ffffffee;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);
+ background:linear-gradient(160deg,var(--c1),var(--c2));background-attachment:fixed;
+ padding:12px 12px 40px;transition:background .5s;overflow-x:hidden}
+.wrap{max-width:520px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mascot{font-size:44px;animation:bob 2.2s ease-in-out infinite}
+h1{margin:0;font-size:26px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);line-height:1.1}
+.sub{color:#fff;opacity:.95;font-size:14px}
+.top-r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pill{background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:18px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.snd{background:#fff;border:0;border-radius:999px;width:48px;height:48px;font-size:24px;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
+.levels{display:flex;gap:8px;margin-bottom:12px}
+.lv{flex:1;min-height:62px;border:0;border-radius:18px;font-weight:800;font-size:18px;color:#fff;cursor:pointer;
+ box-shadow:0 4px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .1s}
+.lv small{font-size:11px;font-weight:700;opacity:.95}
+.lv:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.lv.locked{filter:grayscale(1) brightness(1.15);opacity:.65;cursor:not-allowed}
+.lv.on{outline:4px solid #fff;outline-offset:2px}
+.card{background:var(--card);border-radius:24px;padding:16px;margin-bottom:14px;box-shadow:0 6px 0 rgba(0,0,0,.14)}
+.card h2{margin:0 0 6px;font-size:19px}
+.story{font-size:17px;line-height:1.4}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say .face{font-size:34px}
+.machine{text-align:center}
+.mbox{display:inline-block;font-size:70px;transition:transform .2s}
+.mbox.go{animation:wiggle .6s ease-in-out}
+.slots{display:flex;gap:10px;justify-content:center;margin:10px 0;min-height:72px;padding:4px;border-radius:20px;border:3px solid transparent}
+.slots.active{border-color:var(--c2);background:#f5f3ff}
+.slot,.tile{width:64px;height:72px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+ font-size:34px;font-weight:900;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.slot{background:#e5e7eb;color:#9ca3af;border:3px dashed #cbd5e1;box-shadow:none}
+.tile.ok{outline:4px solid #22c55e}.tile.bad{outline:4px solid #ef4444;animation:shake .4s}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.key{min-height:60px;border:0;border-radius:16px;font-size:28px;font-weight:900;color:#fff;cursor:pointer;
+ box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .08s}
+.key:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+.row{display:flex;gap:10px}
+.big{flex:1;min-height:60px;border:0;border-radius:18px;font-size:20px;font-weight:900;color:#fff;cursor:pointer;
+ box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .08s}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+.run{background:linear-gradient(#f97316,#ea580c)}.del{background:linear-gradient(#94a3b8,#64748b)}
+.open{background:linear-gradient(#22c55e,#15803d)}.hint{background:linear-gradient(#facc15,#ca8a04);color:#422006}
+.log{max-height:260px;overflow:auto}
+.lrow{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0}
+.lrow .tile{width:44px;height:50px;font-size:24px;border-radius:12px}
+.arrow{font-size:26px}
+.label{font-size:15px;margin:2px 0}
+.msg{min-height:26px;font-size:17px;font-weight:800;text-align:center;margin:6px 0}
+details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
+.confetti{position:fixed;top:-20px;font-size:26px;pointer-events:none;animation:fall 2.2s linear forwards;z-index:50}
+.d0{background:#ef4444}.d1{background:#f97316}.d2{background:#eab308;color:#422006}.d3{background:#22c55e}.d4{background:#14b8a6}
+.d5{background:#0ea5e9}.d6{background:#6366f1}.d7{background:#a855f7}.d8{background:#ec4899}.d9{background:#78716c}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg) scale(1.1)}40%{transform:rotate(10deg) scale(1.15)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<noscript><p style="padding:16px;font-family:monospace;color:#c8f5d5;background:#0a0e0b">Bu bulmaca için JavaScript gerekir.</p></noscript>
-<div class="uyg">
-  <header class="ust">
-    <div class="logo">KIRICI<small>tersine mühendislik · kara kutu bulmacası</small></div>
-    <div class="sayac">
-      <div><span>Puan</span><b id="puan">0</b></div>
-      <div><span>Çözülen</span><b id="cozulen">0/5</b></div>
-    </div>
-  </header>
-
-  <nav class="seviyeler" id="seviyeler" aria-label="Seviyeler"></nav>
-
-  <section class="kart gorev" aria-labelledby="baslikGorev">
-    <h2 id="baslikGorev"><span>Görev</span><span class="sayi" id="gorevSeviye">Seviye 1</span></h2>
-    <p class="gorev-metin">Görev: kilidi aç. Program her karakteri bir sayıya çeviriyor. Denemelerle kuralı bul.</p>
-    <p class="ders" id="ders"></p>
-  </section>
-
-  <section class="kart" aria-labelledby="baslikKilit">
-    <h2 id="baslikKilit">Kilit (hedef çıktı)</h2>
-    <div class="hex" id="kilit" aria-label="Kilit baytları"></div>
-    <p class="not">Gizli 8 karakterlik parolanın her konumdaki çıktı baytı, onaltılık olarak. Karaktere çevirmek için aşağıdaki tabloyu kullan.</p>
-  </section>
-
-  <details class="kart" id="asciiKart">
-    <summary>ASCII tablosu (33–126)</summary>
-    <p class="not">Onaltılık değeri bul, satırdaki karakter o değerin karşılığıdır.</p>
-    <div class="ascii" id="ascii"></div>
-  </details>
-
-  <section class="kart" aria-labelledby="baslikSinama">
-    <h2 id="baslikSinama"><span>Sınama</span><span class="sayi" id="sinamaSayi">0 sınama</span></h2>
-    <form id="sinamaForm" class="satir-giris" autocomplete="off">
-      <label class="sr" for="sinama">Sınama girdisi, 1 ila 8 karakter</label>
-      <input id="sinama" type="text" maxlength="8" inputmode="text" autocapitalize="none"
-             autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"
-             placeholder="1–8 karakter">
-      <button class="birincil" type="submit" id="sinamaDugme">SINA</button>
-    </form>
-    <p class="not">Her karakterin çıktı baytını görürsün. Her sınama, çözüm ödülünü 40 puan düşürür.</p>
-  </section>
-
-  <section class="kart" aria-labelledby="baslikGunluk">
-    <h2 id="baslikGunluk">Sınama günlüğü</h2>
-    <div class="terminal" id="terminal" role="log" aria-live="polite"></div>
-  </section>
-
-  <section class="kart" aria-labelledby="baslikParola">
-    <h2 id="baslikParola">Parola (tam 8 karakter)</h2>
-    <form id="parolaForm" class="satir-giris" autocomplete="off">
-      <label class="sr" for="parola">Parola, tam 8 karakter</label>
-      <input id="parola" type="text" maxlength="8" inputmode="text" autocapitalize="none"
-             autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"
-             placeholder="8 karakter">
-      <button class="birincil" type="submit" id="dene">DENE</button>
-    </form>
-    <p class="not">Büyük ve küçük harf farklıdır. Yanlış denemede her konumun çıktısı kilitle karşılaştırılır.</p>
-    <div class="isaretler" id="isaretler" aria-label="Konum denetimi"></div>
-    <p class="not" id="isaretOzet"></p>
-  </section>
-
-  <section class="kart" aria-labelledby="baslikAcik">
-    <h2 id="baslikAcik">Açık konumlar</h2>
-    <div class="acik" id="acik" aria-label="Açılan parola karakterleri"></div>
-    <p class="not" id="odul"></p>
-    <button class="ikincil tam" type="button" id="ipucu">İpucu (−60 puan)</button>
-  </section>
-
-  <details class="kart" id="sokumKart">
-    <summary id="sokumOzet">Söküm · kilitli</summary>
-    <pre class="sokum-pre kilitli" id="sokum"></pre>
-    <p class="not" id="sokumNot"></p>
-  </details>
-
-  <button class="birincil tam" type="button" id="sonraki" hidden>Sonraki seviye</button>
-
-  <div class="alt">
-    <button class="ikincil tam" type="button" id="yenile">Bu seviyeyi yenile</button>
+<div class="wrap">
+ <header>
+  <div class="mascot" aria-hidden="true">🤖</div>
+  <div><h1>Sihirli Makine</h1><div class="sub">Pıt ile sayıların sırrını bul!</div></div>
+  <div class="top-r"><div class="pill" id="toplam">⭐ 0</div><button class="snd" id="ses" aria-label="Ses aç kapat">🔊</button></div>
+ </header>
+ <div class="levels" id="seviyeler"></div>
+ <div class="card"><div class="say"><div class="face">🤖</div><div class="story" id="hikaye"></div></div></div>
+ <div class="card machine">
+  <h2>🎛️ Makine</h2>
+  <div class="mbox" id="mbox">⚙️</div>
+  <div class="slots active" id="girisSlots"></div>
+  <div class="msg" id="mMsg">Aşağıdan sayılara dokun, makineye koy!</div>
+  <div class="row">
+   <button class="big del" id="sil">⌫ Sil</button>
+   <button class="big run" id="calistir">▶ Çalıştır</button>
   </div>
-
-  <p class="altbilgi">
-    Her oyunda parola ve anahtar rastgele üretilir. Çevrimdışı eğitim simülasyonudur.
-    <br><button class="link" type="button" id="sifirla">Kayıtları sıfırla</button>
-  </p>
+  <div class="log" id="gunluk"></div>
+ </div>
+ <div class="card">
+  <h2>🎁 Sandık</h2>
+  <div class="label">Sandığın kilidi şu sayıları istiyor (makineden çıkan sayılar):</div>
+  <div class="slots" id="hedef"></div>
+  <div class="label">Makineye hangi sayıları koymalısın? Buraya yaz:</div>
+  <div class="slots" id="tahminSlots"></div>
+  <div class="msg" id="sMsg"></div>
+  <div class="row">
+   <button class="big hint" id="ipucu">💡 İpucu (−1 ⭐)</button>
+   <button class="big open" id="ac">🔓 Sandığı Aç</button>
+  </div>
+ </div>
+ <div class="card">
+  <h2>🔢 Sayılar</h2>
+  <div class="pad" id="pad"></div>
+  <div class="label" style="font-size:13px">Yazmak istediğin kutuya (Makine ya da Sandık) dokun, sonra sayıya bas.</div>
+ </div>
+ <div class="card">
+  <details><summary>👪 Ebeveynler için</summary>
+   <p>Bu oyun çocuklara örüntü bulmayı, girdi–çıktı ilişkisini ve tersten düşünmeyi öğretir. Çocuk makineyi dener, kuralı fark eder, sonra sandığı açmak için kuralı tersine çevirir. Oyun çevrimdışı çalışır; reklam, bağlantı ya da kişisel veri yoktur. Yıldızlar yalnızca bu cihazda saklanır.</p>
+  </details>
+  <button class="big del" id="sifirla" style="margin-top:8px;min-height:48px;font-size:15px">Kayıtları sıfırla</button>
+ </div>
 </div>
-
 <script>
 (function () {
   'use strict';
-
   var kok = typeof window !== 'undefined' ? window : {};
 
-  /* =====================================================================
-     SAF MANTIK (DOM gerektirmez; Node'da vm ile test edilebilir)
-     ===================================================================== */
-
-  var ILK = 33;            // izinli ilk ASCII kodu: '!'
-  var SON = 126;           // izinli son ASCII kodu: '~'
-  var UZUNLUK = 8;
-  var SEVIYE_SAYISI = 5;
-  var TEMEL_ODUL = 500;
-  var MIN_ODUL = 100;
-  var SINAMA_CEZASI = 40;
-  var IPUCU_CEZASI = 60;
-
+  /* ---------- Saf mantık (Node ile test edilir) ---------- */
   var LEVELS = [
-    { id: 1, name: 'Ayna', ders: 'Çıktı girdiye eşittir. Bir karakter sına ve aynı baytın geri gelip gelmediğine bak.' },
-    { id: 2, name: 'Kaydırma', ders: 'Her bayt sabit bir sayı kadar kayar. Aynı karakterin çıktısını başka bir karakterle karşılaştır.' },
-    { id: 3, name: 'Anahtar', ders: 'XOR aynı anahtarla uygulanınca geri alınır. Tek bir sınamadan anahtarı çıkarabilirsin.' },
-    { id: 4, name: 'Konum', ders: 'Aynı karakter farklı konumda farklı çıktı verir. Aynı harfi tekrarlayarak konum etkisini ölç.' },
-    { id: 5, name: 'Karışık', ders: 'Anahtar ve konum birlikte çalışır. Önce anahtarı ayır, sonra konum etkisini bul.' }
+    { id: 1, name: 'Aynı Makine', color: ['#38bdf8', '#6366f1'], story: 'Merhaba! Ben Pıt. Bu makine sayıları gizli bir kurala göre değiştirir. Birkaç sayı dene, ne olduğunu gör!', hint: 'Bu makine sayıyı hiç değiştirmez: ne koyarsan aynısı çıkar.' },
+    { id: 2, name: 'Artı İki', color: ['#4ade80', '#0d9488'], story: 'Bu makine biraz yaramaz! Koyduğun sayıya bir şey ekliyor. Kaç ekliyor, bulabilir misin?', hint: 'Makine her sayıya 2 ekler. 9 koyarsan 1 çıkar (10 olmaz, başa döner).' },
+    { id: 3, name: 'Eksi Bir', color: ['#fb923c', '#dc2626'], story: 'Bu makine sayıları küçültüyor! Denemelerle kuralı yakala, sonra sandığı aç.', hint: 'Makine her sayıdan 1 çıkarır. 0 koyarsan 9 çıkar (başa döner).' },
+    { id: 4, name: 'Sıra Makinesi', color: ['#c084fc', '#7c3aed'], story: 'Dikkat! Bu makine sayının kaçıncı sırada olduğuna bakıyor. Aynı sayıyı farklı sıralara koyup dene!', hint: 'Birinci sıraya +0, ikinciye +1, üçüncüye +2 ekler.' },
+    { id: 5, name: 'Renkli Karışık', color: ['#f472b6', '#f59e0b'], story: 'Son makine! İçinde iki kural birden var. Sabırlı ol, sen yaparsın!', hint: 'Her sayıya 3 ekler, sonra sırasını çıkarır (1. sıra 0, 2. sıra 1, 3. sıra 2).' }
   ];
+  var N = 3;
 
-  // Her seviyenin sözde assembly özeti (3-6 satır). Anahtar K oyun başına değişir, bu yüzden genel bir ad kullanılır.
-  var SOKUM = {
-    1: [
-      'movzx eax, byte [girdi + i]   ; bayt oku',
-      'cmp   al,  byte [hedef + i]   ; dönüşüm yok: çıktı = girdi',
-      'jne   parola_yanlis'
-    ],
-    2: [
-      'movzx eax, byte [girdi + i]',
-      'add   eax, 3                  ; sabit kaydırma',
-      'and   eax, 0xFF               ; 8 bit sınırı',
-      'cmp   al,  byte [hedef + i]',
-      'jne   parola_yanlis'
-    ],
-    3: [
-      'movzx eax, byte [girdi + i]',
-      'xor   eax, K                  ; K: oyun başına rastgele anahtar',
-      'cmp   al,  byte [hedef + i]',
-      'jne   parola_yanlis'
-    ],
-    4: [
-      'movzx eax, byte [girdi + i]',
-      'add   eax, i                  ; i: konum (0..7)',
-      'and   eax, 0xFF',
-      'cmp   al,  byte [hedef + i]',
-      'jne   parola_yanlis'
-    ],
-    5: [
-      'movzx eax, byte [girdi + i]',
-      'xor   eax, K                  ; önce anahtar',
-      'add   eax, i                  ; sonra konum',
-      'and   eax, 0xFF',
-      'cmp   al,  byte [hedef + i]',
-      'jne   parola_yanlis'
-    ]
-  };
-
-  function seviyeDogrula(seviye) {
-    if ([1, 2, 3, 4, 5].indexOf(seviye) === -1) {
-      throw new RangeError('Geçersiz seviye: ' + seviye);
+  function mod10(x) { return ((x % 10) + 10) % 10; }
+  function ruleOf(level, d, i) {
+    switch (level) {
+      case 1: return d;
+      case 2: return d + 2;
+      case 3: return d - 1;
+      case 4: return d + i;
+      case 5: return d + 3 - i;
+      default: throw new RangeError('seviye 1-5 olmalı');
     }
   }
-
-  // rng() 0 ile 1 arasında bir sayı döndürür. Geçersiz değerler Math.random'a düşer.
-  function rastgele(rng) {
-    var r = typeof rng === 'function' ? Number(rng()) : Math.random();
-    if (!(r >= 0)) r = 0;
-    if (r >= 1) r = 0.9999999999;
-    return r;
+  function machine(input, level) {
+    if (!Array.isArray(input) || input.length < 1 || input.length > N) throw new RangeError('1-3 sayı gerekli');
+    return input.map(function (d, i) {
+      if (!(d >= 0 && d <= 9) || d !== Math.floor(d)) throw new TypeError('sayı 0-9 olmalı');
+      return mod10(ruleOf(level, d, i));
+    });
   }
-
-  function tamsayi(rng, n) {
-    return Math.floor(rastgele(rng) * n);
+  function newPuzzle(level, rng) {
+    ruleOf(level, 0, 0);
+    var r = rng || Math.random, chest = [];
+    for (var i = 0; i < N; i++) chest.push(Math.floor(r() * 10));
+    return { chest: chest };
   }
-
-  function hex2(n) {
-    var s = (n & 0xFF).toString(16).toUpperCase();
-    return s.length < 2 ? '0' + s : s;
+  function chestTarget(puzzle, level) { return machine(puzzle.chest, level); }
+  function solve(puzzle, level, guess) {
+    if (!Array.isArray(guess) || guess.length !== N) return false;
+    var o = machine(guess, level), t = chestTarget(puzzle, level);
+    return o.every(function (v, i) { return v === t[i]; });
   }
-
-  // Tüm karakterler ASCII 33..126 aralığında mı?
-  function izinliMi(girdi) {
-    if (typeof girdi !== 'string') return false;
-    for (var i = 0; i < girdi.length; i++) {
-      var c = girdi.charCodeAt(i);
-      if (c < ILK || c > SON) return false;
-    }
-    return true;
+  function feedback(guess, level, puzzle) {
+    var o = machine(guess, level), t = chestTarget(puzzle, level);
+    return o.map(function (v, i) { return v === t[i]; });
   }
+  function stars(runs) { return runs <= 4 ? 3 : (runs <= 8 ? 2 : 1); }
+  function hintText(level) { ruleOf(level, 0, 0); return LEVELS[level - 1].hint; }
 
-  function parolaGecerli(girdi) {
-    return typeof girdi === 'string' && girdi.length === UZUNLUK && izinliMi(girdi);
-  }
-
-  // Oyun verisi: gizli 8 karakterlik parola ve (3. ve 5. seviyede) anahtar K, 1..127.
-  function newPuzzle(seviye, rng) {
-    seviyeDogrula(seviye);
-    var secret = '';
-    for (var i = 0; i < UZUNLUK; i++) {
-      secret += String.fromCharCode(ILK + tamsayi(rng, SON - ILK + 1));
-    }
-    var K = null;
-    if (seviye === 3 || seviye === 5) K = 1 + tamsayi(rng, 127);
-    return { secret: secret, K: K };
-  }
-
-  // Tek bir karakterin, konumu i olan çıktı baytı.
-  function donustur(c, i, seviye, bulmaca) {
-    switch (seviye) {
-      case 1: return c & 0xFF;
-      case 2: return (c + 3) & 0xFF;
-      case 3: return (c ^ bulmaca.K) & 0xFF;
-      case 4: return (c + i) & 0xFF;
-      default: return ((c ^ bulmaca.K) + i) & 0xFF;
-    }
-  }
-
-  // Girdi (1..8 karakter) için çıktı bayt dizisi. Geçersiz girdi RangeError fırlatır.
-  function outputOf(girdi, seviye, bulmaca) {
-    seviyeDogrula(seviye);
-    if (typeof girdi !== 'string' || girdi.length < 1 || girdi.length > UZUNLUK) {
-      throw new RangeError('Sınama 1-8 karakter olmalı.');
-    }
-    if (!izinliMi(girdi)) {
-      throw new RangeError('Yalnızca ASCII 33-126 karakterleri kullanılabilir.');
-    }
-    if ((seviye === 3 || seviye === 5) && !(bulmaca && bulmaca.K >= 1)) {
-      throw new TypeError('Bu seviye için anahtar (K) gerekli.');
-    }
-    var cikti = [];
-    for (var i = 0; i < girdi.length; i++) {
-      cikti.push(donustur(girdi.charCodeAt(i), i, seviye, bulmaca));
-    }
-    return cikti;
-  }
-
-  // Kilit: gizli parolanın çıktısı (8 bayt).
-  function targetOf(bulmaca, seviye) {
-    return outputOf(bulmaca.secret, seviye, bulmaca);
-  }
-
-  // Parola doğru mu: 8 karakter ve çıktısı kilide eşit.
-  function checkPassword(girdi, seviye, bulmaca) {
-    if (!parolaGecerli(girdi)) return false;
-    var cikti = outputOf(girdi, seviye, bulmaca);
-    var hedef = targetOf(bulmaca, seviye);
-    if (cikti.length !== hedef.length) return false;
-    for (var i = 0; i < cikti.length; i++) {
-      if (cikti[i] !== hedef[i]) return false;
-    }
-    return true;
-  }
-
-  // Her konum için: çıktı[i] kilit[i] ile eşit mi? (8 elemanlı dizi)
-  function marks(girdi, seviye, bulmaca) {
-    var hedef = targetOf(bulmaca, seviye);
-    var cikti = parolaGecerli(girdi) ? outputOf(girdi, seviye, bulmaca) : null;
-    var sonuc = [];
-    for (var i = 0; i < UZUNLUK; i++) {
-      sonuc.push(cikti !== null && cikti[i] === hedef[i]);
-    }
-    return sonuc;
-  }
-
-  // Çözüm ödülü: 500 - 40 * sınama, en az 100. Her ipucu 60 puan düşer; sonuç 0'da sınırlanır.
-  function scoreFor(sinama, ipucu) {
-    var s = Math.max(0, Math.floor(Number(sinama) || 0));
-    var h = Math.max(0, Math.floor(Number(ipucu) || 0));
-    var taban = Math.max(MIN_ODUL, TEMEL_ODUL - SINAMA_CEZASI * s);
-    return Math.max(0, taban - IPUCU_CEZASI * h);
-  }
-
-  function sokum(seviye) {
-    seviyeDogrula(seviye);
-    return SOKUM[seviye].slice();
-  }
-
-  var KIRICI = {
-    LEVELS: LEVELS,
-    UZUNLUK: UZUNLUK,
-    SEVIYE_SAYISI: SEVIYE_SAYISI,
-    ILK: ILK,
-    SON: SON,
-    hex2: hex2,
-    izinliMi: izinliMi,
-    parolaGecerli: parolaGecerli,
-    newPuzzle: newPuzzle,
-    outputOf: outputOf,
-    targetOf: targetOf,
-    checkPassword: checkPassword,
-    marks: marks,
-    scoreFor: scoreFor,
-    sokum: sokum
-  };
-  kok.KIRICI = KIRICI;
-
-  /* =====================================================================
-     ARAYÜZ (yalnızca tarayıcıda; Node'da atlanır)
-     ===================================================================== */
+  kok.SIHIR = { LEVELS: LEVELS, newPuzzle: newPuzzle, machine: machine, chestTarget: chestTarget,
+    solve: solve, feedback: feedback, stars: stars, hintText: hintText };
 
   if (typeof document === 'undefined') return;
 
-  var DEPO_ANAHTARI = 'kirici.v2';
+  /* ---------- Arayüz ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'sihir.v1';
+  var durum = { yildiz: {}, cozuldu: {}, harcanan: 0 };
+  try { var k = JSON.parse(localStorage.getItem(KEY) || 'null'); if (k && k.yildiz) durum = k; } catch (e) {}
+  function kaydet() { try { localStorage.setItem(KEY, JSON.stringify(durum)); } catch (e) {} }
 
-  function varsayilanDurum() {
-    return { puan: 0, acik: 1, tamam: [false, false, false, false, false] };
+  var seviye = 1, bulmaca, giris = [], tahmin = [], aktif = 'giris', kosu = 0, ipucuSayisi = 0, sesAcik = true, ac = null;
+
+  function toplamYildiz() {
+    var t = 0; for (var k in durum.yildiz) t += durum.yildiz[k]; return Math.max(0, t - (durum.harcanan || 0));
   }
-
-  function durumYukle() {
-    var d = varsayilanDurum();
+  function bip(f, s) {
+    if (!sesAcik) return;
     try {
-      var ham = window.localStorage.getItem(DEPO_ANAHTARI);
-      var o = ham ? JSON.parse(ham) : null;
-      if (o && typeof o === 'object') {
-        if (typeof o.puan === 'number' && isFinite(o.puan) && o.puan >= 0) d.puan = Math.floor(o.puan);
-        if (typeof o.acik === 'number' && o.acik >= 1 && o.acik <= SEVIYE_SAYISI) d.acik = Math.floor(o.acik);
-        if (Array.isArray(o.tamam)) {
-          for (var k = 0; k < SEVIYE_SAYISI; k++) d.tamam[k] = o.tamam[k] === true;
-        }
-      }
-    } catch (e) {
-      // Depo kullanılamıyorsa varsayılan değerlerle devam edilir.
-    }
-    return d;
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.value = f; o.type = 'triangle'; g.gain.value = 0.08;
+      o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + (s || 0.15));
+    } catch (e) {}
   }
-
-  function durumKaydet() {
-    try {
-      window.localStorage.setItem(DEPO_ANAHTARI, JSON.stringify(durum));
-    } catch (e) {
-      // Kaydedilemezse oyun yine de çalışır.
+  function tile(d, cls) {
+    var e = document.createElement('div'); e.className = 'tile d' + d + (cls ? ' ' + cls : ''); e.textContent = d; return e;
+  }
+  function slots(el, arr, cls) {
+    el.innerHTML = '';
+    for (var i = 0; i < N; i++) {
+      if (i < arr.length) el.appendChild(tile(arr[i], cls && cls[i]));
+      else { var s = document.createElement('div'); s.className = 'slot'; s.textContent = '?'; el.appendChild(s); }
     }
   }
-
-  var durum = durumYukle();
-  var oyun = null;
-  var el = {};
-
-  function tarayiciRng() { return Math.random(); }
-
-  function metin(etiket, deger, sinif) {
-    var e = document.createElement(etiket);
-    e.textContent = deger;
-    if (sinif) e.className = sinif;
-    return e;
+  function tema() {
+    var c = LEVELS[seviye - 1].color;
+    document.documentElement.style.setProperty('--c1', c[0]); document.documentElement.style.setProperty('--c2', c[1]);
+    document.querySelector('meta[name=theme-color]').setAttribute('content', c[1]);
   }
-
-  function yaz(deger, sinif) {
-    el.terminal.appendChild(metin('div', deger, 'satir' + (sinif ? ' ' + sinif : '')));
-    while (el.terminal.childNodes.length > 150) {
-      el.terminal.removeChild(el.terminal.firstChild);
-    }
-    el.terminal.scrollTop = el.terminal.scrollHeight;
-  }
-
-  // Parçaları 3 karakterlik hücrelere böler: "A  B  C" gibi hizalı satır.
-  function hucrele(parcalar) {
-    return parcalar.map(function (s) { return (s + '   ').slice(0, 3); })
-      .join('').replace(/\s+$/, '');
-  }
-
-  function acikSayisi() {
-    var n = 0;
-    for (var i = 0; i < UZUNLUK; i++) if (oyun.ipucu[i] !== null) n++;
-    return n;
-  }
-
-  function ogeleriBagla() {
-    function g(id) { return document.getElementById(id); }
-    el.terminal = g('terminal');
-    el.seviyeler = g('seviyeler');
-    el.puan = g('puan');
-    el.cozulen = g('cozulen');
-    el.gorevSeviye = g('gorevSeviye');
-    el.ders = g('ders');
-    el.kilit = g('kilit');
-    el.ascii = g('ascii');
-    el.sinamaForm = g('sinamaForm');
-    el.sinama = g('sinama');
-    el.sinamaDugme = g('sinamaDugme');
-    el.sinamaSayi = g('sinamaSayi');
-    el.parolaForm = g('parolaForm');
-    el.parola = g('parola');
-    el.dene = g('dene');
-    el.isaretler = g('isaretler');
-    el.isaretOzet = g('isaretOzet');
-    el.acik = g('acik');
-    el.odul = g('odul');
-    el.ipucu = g('ipucu');
-    el.sokumKart = g('sokumKart');
-    el.sokumOzet = g('sokumOzet');
-    el.sokum = g('sokum');
-    el.sokumNot = g('sokumNot');
-    el.sonraki = g('sonraki');
-    el.yenile = g('yenile');
-    el.sifirla = g('sifirla');
-  }
-
-  function navOlustur() {
-    el.seviyeler.textContent = '';
+  function mesaj(id, t) { $(id).textContent = t; }
+  function seviyeCiz() {
+    var kutu = $('seviyeler'); kutu.innerHTML = '';
     LEVELS.forEach(function (L) {
+      var acik = L.id === 1 || durum.cozuldu[L.id - 1];
       var b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Seviye ' + L.id + ': ' + L.name);
-      b.appendChild(metin('b', String(L.id)));
-      b.appendChild(metin('small', L.name));
-      b.addEventListener('click', function () { seviyeyiBaslat(L.id); });
-      el.seviyeler.appendChild(b);
+      b.className = 'lv' + (L.id === seviye ? ' on' : '') + (acik ? '' : ' locked');
+      b.style.background = 'linear-gradient(' + L.color[0] + ',' + L.color[1] + ')';
+      b.innerHTML = '<span>' + (acik ? L.id : '🔒') + '</span><small>' + (new Array((durum.yildiz[L.id] || 0) + 1).join('⭐') || '&nbsp;') + '</small>';
+      b.setAttribute('aria-label', 'Seviye ' + L.id + ' ' + L.name);
+      b.onclick = function () { if (acik) baslat(L.id); else mesaj('sMsg', '🔒 Önce önceki sandığı aç!'); };
+      kutu.appendChild(b);
     });
+    $('toplam').textContent = '⭐ ' + toplamYildiz();
   }
-
-  function navCiz() {
-    var dugmeler = el.seviyeler.children;
-    for (var i = 0; i < dugmeler.length; i++) {
-      var no = i + 1;
-      dugmeler[i].disabled = no > durum.acik;
-      dugmeler[i].classList.toggle('tamam', durum.tamam[i] === true);
-      if (no === oyun.seviye) dugmeler[i].setAttribute('aria-current', 'step');
-      else dugmeler[i].removeAttribute('aria-current');
+  function cizSlotlar() {
+    slots($('girisSlots'), giris); slots($('tahminSlots'), tahmin);
+    $('girisSlots').className = 'slots' + (aktif === 'giris' ? ' active' : '');
+    $('tahminSlots').className = 'slots' + (aktif === 'tahmin' ? ' active' : '');
+  }
+  function baslat(n) {
+    seviye = n; bulmaca = newPuzzle(n); giris = []; tahmin = []; kosu = 0; ipucuSayisi = 0; aktif = 'giris';
+    $('hikaye').textContent = LEVELS[n - 1].name + ': ' + LEVELS[n - 1].story;
+    $('gunluk').innerHTML = ''; mesaj('mMsg', 'Aşağıdan sayılara dokun, makineye koy!'); mesaj('sMsg', '');
+    tema(); cizSlotlar(); slots($('hedef'), chestTarget(bulmaca, n)); seviyeCiz();
+  }
+  function sayiEkle(d) {
+    var hedef = aktif === 'giris' ? giris : tahmin;
+    if (hedef.length >= N) { mesaj(aktif === 'giris' ? 'mMsg' : 'sMsg', 'Üç sayı doldu! Çalıştır ya da Sil.'); return; }
+    hedef.push(d); bip(300 + d * 40, 0.08); cizSlotlar();
+  }
+  function calistir() {
+    if (!giris.length) { mesaj('mMsg', 'Önce makineye bir sayı koy!'); return; }
+    var cikti = machine(giris, seviye); kosu++;
+    var mbox = $('mbox'); mbox.classList.remove('go'); void mbox.offsetWidth; mbox.classList.add('go'); bip(520, 0.2);
+    var satir = document.createElement('div'); satir.className = 'lrow';
+    giris.forEach(function (d) { satir.appendChild(tile(d)); });
+    var ok = document.createElement('span'); ok.className = 'arrow'; ok.textContent = '➜'; satir.appendChild(ok);
+    cikti.forEach(function (d) { satir.appendChild(tile(d)); });
+    $('gunluk').insertBefore(satir, $('gunluk').firstChild);
+    mesaj('mMsg', '✨ Makine bunu yaptı! Ne fark ettin?'); giris = []; cizSlotlar();
+  }
+  function konfeti() {
+    var e = ['🎉', '⭐', '🎈', '✨', '🍬', '🌈'];
+    for (var i = 0; i < 36; i++) {
+      var c = document.createElement('div'); c.className = 'confetti'; c.textContent = e[i % e.length];
+      c.style.left = Math.random() * 96 + 'vw'; c.style.animationDelay = Math.random() * 0.6 + 's';
+      document.body.appendChild(c); setTimeout((function (n) { return function () { n.remove(); }; })(c), 3200);
     }
   }
-
-  function kilitCiz() {
-    el.kilit.textContent = '';
-    for (var i = 0; i < UZUNLUK; i++) {
-      var s = document.createElement('span');
-      s.appendChild(metin('small', String(i + 1)));
-      s.appendChild(document.createTextNode(hex2(oyun.kilit[i])));
-      el.kilit.appendChild(s);
-    }
-  }
-
-  function acikCiz() {
-    el.acik.textContent = '';
-    for (var i = 0; i < UZUNLUK; i++) {
-      var acik = oyun.ipucu[i] !== null;
-      var s = document.createElement('span');
-      s.appendChild(metin('small', String(i + 1)));
-      s.appendChild(document.createTextNode(acik ? oyun.ipucu[i] : '_'));
-      if (acik) s.className = 'acik-harf';
-      el.acik.appendChild(s);
-    }
-  }
-
-  function isaretCiz() {
-    el.isaretler.textContent = '';
-    var d = oyun.sonDeneme;
-    for (var i = 0; i < UZUNLUK; i++) {
-      var kutu = document.createElement('div');
-      var ch = '·', oh = '--', kh = '--', mk = '·', durumMetni = 'henüz deneme yok';
-      var sinif = 'isaret';
-      if (d) {
-        var eslesti = d.isaret[i];
-        ch = d.girdi.charAt(i);
-        oh = hex2(d.cikti[i]);
-        kh = hex2(oyun.kilit[i]);
-        mk = eslesti ? '✓' : '✗';
-        durumMetni = eslesti ? 'eşleşti' : 'eşleşmedi';
-        sinif += eslesti ? ' dogru' : ' yanlis';
-      }
-      kutu.className = sinif;
-      kutu.appendChild(metin('span', 'konum ' + (i + 1) + ': ' + durumMetni, 'sr'));
-      kutu.appendChild(metin('span', ch, 'ch'));
-      kutu.appendChild(metin('span', 'ç ' + oh, 'oh'));
-      kutu.appendChild(metin('span', 'k ' + kh, 'kh'));
-      kutu.appendChild(metin('span', mk, 'mk'));
-      el.isaretler.appendChild(kutu);
-    }
-    if (!d) {
-      el.isaretOzet.textContent = 'Henüz yanlış deneme yok. ç: çıktı baytı, k: kilit baytı.';
-    } else if (oyun.cozuldu) {
-      el.isaretOzet.textContent = 'Parola doğru: 8/8 konum eşleşti.';
+  function sandikAc() {
+    if (tahmin.length !== N) { mesaj('sMsg', 'Sandık için üç sayı yaz!'); return; }
+    if (solve(bulmaca, seviye, tahmin)) {
+      var s = Math.max(1, stars(kosu) - Math.min(ipucuSayisi, 2));
+      durum.yildiz[seviye] = Math.max(durum.yildiz[seviye] || 0, s); durum.cozuldu[seviye] = true; kaydet();
+      slots($('tahminSlots'), tahmin, ['ok', 'ok', 'ok']);
+      mesaj('sMsg', '🎉 Harikasın! ' + new Array(s + 1).join('⭐') + (seviye < 5 ? ' Sıradaki sandığa geç!' : ' Hepsini çözdün, süpersin!'));
+      bip(660, 0.15); setTimeout(function () { bip(880, 0.25); }, 160); konfeti(); seviyeCiz();
     } else {
-      var say = d.isaret.filter(Boolean).length;
-      el.isaretOzet.textContent = 'Son deneme: ' + say + '/8 konum eşleşti. ç: çıktı baytı, k: kilit baytı.';
+      var fb = feedback(tahmin, seviye, bulmaca);
+      slots($('tahminSlots'), tahmin, fb.map(function (b) { return b ? 'ok' : 'bad'; }));
+      mesaj('sMsg', 'Neredeyse! Yeşiller doğru. Makine farklı çalıştı, tekrar dene 💪'); bip(200, 0.25);
+      setTimeout(function () { tahmin = []; cizSlotlar(); }, 1400);
     }
   }
-
-  function sokumCiz() {
-    var n = oyun.seviye;
-    var acik = oyun.cozuldu;
-    el.sokumOzet.textContent = acik ? 'Söküm · açık' : 'Söküm · kilitli';
-    el.sokum.textContent = acik
-      ? KIRICI.sokum(n).join('\n')
-      : 'Kilit açılınca bu seviyenin kuralı burada görünür.';
-    el.sokum.classList.toggle('kilitli', !acik);
-    el.sokumNot.textContent = acik && (n === 3 || n === 5)
-      ? 'Bu oyunda anahtar K = 0x' + hex2(oyun.bulmaca.K) + ' (ondalık ' + oyun.bulmaca.K + ').'
-      : '';
-    el.sokumKart.open = acik;
-  }
-
-  function dugmeleriGuncelle() {
-    var n = oyun.seviye;
-    var bitti = oyun.cozuldu;
-    var ipucuSay = acikSayisi();
-
-    el.sinama.disabled = bitti;
-    el.sinamaDugme.disabled = bitti;
-    el.parola.disabled = bitti;
-    el.dene.disabled = bitti;
-
-    el.ipucu.disabled = bitti || ipucuSay >= UZUNLUK;
-    el.ipucu.textContent = 'İpucu (−' + IPUCU_CEZASI + ' puan)';
-
-    el.sonraki.hidden = !bitti;
-    el.sonraki.disabled = n >= SEVIYE_SAYISI;
-    el.sonraki.textContent = n >= SEVIYE_SAYISI ? 'Son seviye' : 'Sonraki seviye';
-
-    if (bitti) {
-      el.odul.textContent = oyun.yeniKazanim
-        ? 'Kazanılan ödül: +' + oyun.odul + ' puan.'
-        : 'Bu seviye daha önce çözüldü; bu oyunda yeni puan verilmedi.';
-    } else if (durum.tamam[n - 1]) {
-      el.odul.textContent = 'Bu seviye daha önce çözüldü; yeni puan verilmez.';
-    } else {
-      el.odul.textContent = 'Olası ödül: ' + KIRICI.scoreFor(oyun.sinama, ipucuSay) +
-        ' puan (her sınama −40, her ipucu −60).';
-    }
-  }
-
-  function render() {
-    var n = oyun.seviye;
-    el.puan.textContent = String(durum.puan);
-    el.cozulen.textContent = durum.tamam.filter(Boolean).length + '/' + SEVIYE_SAYISI;
-    el.gorevSeviye.textContent = 'Seviye ' + n + ' · ' + LEVELS[n - 1].name;
-    el.ders.textContent = 'Ders: ' + LEVELS[n - 1].ders;
-    el.sinamaSayi.textContent = oyun.sinama + ' sınama';
-    navCiz();
-    kilitCiz();
-    acikCiz();
-    isaretCiz();
-    sokumCiz();
-    dugmeleriGuncelle();
-  }
-
-  function seviyeyiBaslat(n) {
-    var bulmaca = KIRICI.newPuzzle(n, tarayiciRng);
-    oyun = {
-      seviye: n,
-      bulmaca: bulmaca,
-      kilit: KIRICI.targetOf(bulmaca, n),
-      ipucu: [null, null, null, null, null, null, null, null],
-      sinama: 0,
-      deneme: 0,
-      cozuldu: false,
-      odul: 0,
-      yeniKazanim: false,
-      sonDeneme: null
-    };
-    el.terminal.textContent = '';
-    el.sinama.value = '';
-    el.parola.value = '';
-    yaz('KIRICI v2 · kara kutu eğitimi', 'soluk');
-    yaz('Program gizli bir kuralla karakterleri sayıya çevirir. Sınamalarla kuralı çıkar.', 'soluk');
-    yaz('Seviye ' + n + ' · ' + LEVELS[n - 1].name + ' yüklendi. Gizli parola rastgele üretildi.', 'ipucu');
-    render();
-  }
-
-  function basari() {
-    var n = oyun.seviye;
-    var yeni = !durum.tamam[n - 1];
-    oyun.cozuldu = true;
-    oyun.odul = KIRICI.scoreFor(oyun.sinama, acikSayisi());
-    oyun.yeniKazanim = yeni;
-    yaz('[+] Kilit açıldı. Parola: ' + oyun.bulmaca.secret, 'ok');
-    if (yeni) {
-      durum.tamam[n - 1] = true;
-      durum.puan += oyun.odul;
-      yaz('Kazanılan ödül: +' + oyun.odul + ' puan (' + oyun.sinama + ' sınama, ' + acikSayisi() + ' ipucu).', 'ok');
-    } else {
-      yaz('Bu seviye daha önce çözüldü; yeni puan verilmedi.', 'soluk');
-    }
-    if (n < SEVIYE_SAYISI) durum.acik = Math.max(durum.acik, n + 1);
-    durumKaydet();
-  }
-
-  function sinamaGonder(e) {
-    e.preventDefault();
-    if (!oyun || oyun.cozuldu) return;
-    var g = el.sinama.value;
-    if (g.length < 1 || g.length > UZUNLUK) {
-      yaz('[!] Sınama 1–8 karakter olmalı.', 'uyari');
-      return;
-    }
-    if (!KIRICI.izinliMi(g)) {
-      yaz('[!] Yalnızca ASCII 33–126 karakterleri kullanılabilir (boşluk ve Türkçe harfler hariç).', 'uyari');
-      return;
-    }
-    var cikti = KIRICI.outputOf(g, oyun.seviye, oyun.bulmaca);
-    oyun.sinama++;
-    el.sinama.value = '';
-    yaz('#' + oyun.sinama + ' sınama', 'soluk');
-    yaz('girdi  ' + hucrele(g.split('')), 'girdi');
-    yaz('çıktı  ' + hucrele(cikti.map(function (b) { return hex2(b); })), 'bilgi');
-    render();
-  }
-
-  function parolaGonder(e) {
-    e.preventDefault();
-    if (!oyun || oyun.cozuldu) return;
-    var g = el.parola.value;
-    if (g.length !== UZUNLUK) {
-      yaz('[!] Parola tam ' + UZUNLUK + ' karakter olmalı.', 'uyari');
-      return;
-    }
-    if (!KIRICI.izinliMi(g)) {
-      yaz('[!] Parolada yalnızca ASCII 33–126 karakterleri kullanılabilir.', 'uyari');
-      return;
-    }
-    oyun.deneme++;
-    var cikti = KIRICI.outputOf(g, oyun.seviye, oyun.bulmaca);
-    var isaret = KIRICI.marks(g, oyun.seviye, oyun.bulmaca);
-    oyun.sonDeneme = { girdi: g, cikti: cikti, isaret: isaret };
-    yaz('Parola denemesi ' + oyun.deneme + ': ********', 'girdi');
-    if (KIRICI.checkPassword(g, oyun.seviye, oyun.bulmaca)) {
-      basari();
-    } else {
-      var say = isaret.filter(Boolean).length;
-      yaz('[-] Reddedildi: ' + say + '/8 konum eşleşti (deneme ' + oyun.deneme + ').', 'hata');
-    }
-    render();
-  }
-
   function ipucuVer() {
-    if (!oyun || oyun.cozuldu) return;
-    var bos = [];
-    for (var i = 0; i < UZUNLUK; i++) if (oyun.ipucu[i] === null) bos.push(i);
-    if (!bos.length) return;
-    var k = bos[tamsayi(tarayiciRng, bos.length)];
-    oyun.ipucu[k] = oyun.bulmaca.secret.charAt(k);
-    yaz('[i] Konum ' + (k + 1) + ' açıldı: ' + oyun.ipucu[k] + '   (ödülden −' + IPUCU_CEZASI + ' puan)', 'ipucu');
-    render();
+    if (toplamYildiz() < 1) { mesaj('mMsg', '⭐ İpucu için yıldızın yok. Önce bir sandık aç!'); return; }
+    ipucuSayisi++; durum.harcanan = (durum.harcanan || 0) + 1; kaydet();
+    mesaj('mMsg', '💡 ' + hintText(seviye)); seviyeCiz();
   }
 
-  function sifirla() {
-    if (!window.confirm('Tüm ilerleme ve puan silinsin mi?')) return;
-    durum = varsayilanDurum();
-    durumKaydet();
-    seviyeyiBaslat(1);
-  }
-
-  function asciiOlustur() {
-    el.ascii.textContent = '';
-    for (var c = ILK; c <= SON; c++) {
-      var s = document.createElement('span');
-      s.appendChild(metin('b', hex2(c)));
-      s.appendChild(metin('i', String.fromCharCode(c)));
-      el.ascii.appendChild(s);
+  function kur() {
+    var pad = $('pad');
+    for (var d = 0; d <= 9; d++) {
+      (function (d) {
+        var b = document.createElement('button'); b.className = 'key d' + d; b.textContent = d;
+        b.setAttribute('aria-label', 'Sayı ' + d); b.onclick = function () { sayiEkle(d); }; pad.appendChild(b);
+      })(d);
     }
+    $('girisSlots').onclick = function () { aktif = 'giris'; cizSlotlar(); };
+    $('tahminSlots').onclick = function () { aktif = 'tahmin'; cizSlotlar(); };
+    $('sil').onclick = function () { (aktif === 'giris' ? giris : tahmin).pop(); cizSlotlar(); };
+    $('calistir').onclick = calistir; $('ac').onclick = sandikAc; $('ipucu').onclick = ipucuVer;
+    $('ses').onclick = function () { sesAcik = !sesAcik; $('ses').textContent = sesAcik ? '🔊' : '🔇'; };
+    $('sifirla').onclick = function () { if (confirm('Tüm yıldızlar silinsin mi?')) { durum = { yildiz: {}, cozuldu: {}, harcanan: 0 }; kaydet(); baslat(1); } };
+    baslat(1);
   }
-
-  function baslat() {
-    ogeleriBagla();
-    navOlustur();
-    asciiOlustur();
-
-    el.sinamaForm.addEventListener('submit', sinamaGonder);
-    el.parolaForm.addEventListener('submit', parolaGonder);
-    el.ipucu.addEventListener('click', ipucuVer);
-    el.yenile.addEventListener('click', function () { seviyeyiBaslat(oyun.seviye); });
-    el.sonraki.addEventListener('click', function () {
-      if (oyun.seviye < SEVIYE_SAYISI) seviyeyiBaslat(oyun.seviye + 1);
-    });
-    el.sifirla.addEventListener('click', sifirla);
-    // Kilitliyken söküm paneli açılmaz.
-    el.sokumOzet.addEventListener('click', function (e) {
-      if (!oyun || !oyun.cozuldu) e.preventDefault();
-    });
-
-    seviyeyiBaslat(Math.min(durum.acik, SEVIYE_SAYISI));
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', baslat);
-  } else {
-    baslat();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
 })();
 </script>
 </body>
