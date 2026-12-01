@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#7c3aed">
 <title>Sihirli Makine — Çocuklar İçin Ücretsiz Matematik ve Örüntü Oyunu</title>
-<meta name="description" content="Pıt ile sayıların sırrını bul! 7–12 yaş için ücretsiz, reklamsız ve çevrimdışı çalışan örüntü bulmaca oyunu: 16 seviye, Günün Makinesi ve kendi makineni yap.">
+<meta name="description" content="Mia ile sayıların sırrını bul! 7–12 yaş için ücretsiz, reklamsız ve çevrimdışı çalışan örüntü bulmaca oyunu: 16 seviye, Günün Makinesi ve kendi makineni yap.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://berkehanbudak1-byte.github.io/sihirli-makine/">
 <meta property="og:type" content="website">
@@ -17,12 +17,12 @@
 <meta property="og:image" content="https://berkehanbudak1-byte.github.io/sihirli-makine/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Robot Pıt ve renkli sayı kutuları: Sihirli Makine oyunu">
+<meta property="og:image:alt" content="Robot Mia ve renkli sayı kutuları: Sihirli Makine oyunu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sihirli Makine — Çocuklar İçin Ücretsiz Matematik ve Örüntü Oyunu">
 <meta name="twitter:description" content="Makineye sayı koy, ne olduğunu gözle, kuralı bul, sandığı aç! Ücretsiz, reklamsız ve veri toplamayan çocuk oyunu.">
 <meta name="twitter:image" content="https://berkehanbudak1-byte.github.io/sihirli-makine/og.png">
-<meta name="twitter:image:alt" content="Robot Pıt ve renkli sayı kutuları: Sihirli Makine oyunu">
+<meta name="twitter:image:alt" content="Robot Mia ve renkli sayı kutuları: Sihirli Makine oyunu">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -31,8 +31,8 @@
    "@type": "VideoGame",
    "@id": "https://berkehanbudak1-byte.github.io/sihirli-makine/#oyun",
    "name": "Sihirli Makine",
-   "alternateName": "Pıt ile sayıların sırrını bul!",
-   "description": "Pıt ile sayıların sırrını bul! 7–12 yaş için ücretsiz, reklamsız ve çevrimdışı çalışan örüntü bulmaca oyunu: 16 seviye, Günün Makinesi ve kendi makineni yap.",
+   "alternateName": "Mia ile sayıların sırrını bul!",
+   "description": "Mia ile sayıların sırrını bul! 7–12 yaş için ücretsiz, reklamsız ve çevrimdışı çalışan örüntü bulmaca oyunu: 16 seviye, Günün Makinesi ve kendi makineni yap.",
    "url": "https://berkehanbudak1-byte.github.io/sihirli-makine/",
    "image": "https://berkehanbudak1-byte.github.io/sihirli-makine/og.png",
    "inLanguage": "tr",
@@ -157,7 +157,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
 .confetti{position:fixed;top:-20px;font-size:26px;pointer-events:none;animation:fall 2.2s linear forwards;z-index:50}
 .d0{background:#ef4444}.d1{background:#f97316}.d2{background:#eab308;color:#422006}.d3{background:#22c55e}.d4{background:#14b8a6}
 .d5{background:#0ea5e9}.d6{background:#6366f1}.d7{background:#a855f7}.d8{background:#ec4899}.d9{background:#78716c}
-/* Pıt */
+/* Mia (robot) */
 .pit{width:68px;height:68px;flex:0 0 auto;overflow:visible}
 .pit .eyes-h,.pit .m-o,.pit .m-flat{display:none}
 .pit .ant{transform-origin:50px 22px;animation:ant 2.4s ease-in-out infinite}
@@ -238,7 +238,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
 <div class="wrap">
  <header>
   <div class="mascot" aria-hidden="true">🤖</div>
-  <div><h1>Sihirli Makine</h1><div class="sub">Pıt ile sayıların sırrını bul!</div></div>
+  <div><h1>Sihirli Makine</h1><div class="sub">Mia ile sayıların sırrını bul!</div></div>
   <div class="top-r"><div class="pill" id="seri" title="Günlük seri">🔥 0</div><div class="pill" id="toplam">⭐ 0</div><button class="snd" id="ses" aria-label="Ses aç kapat">🔊</button></div>
  </header>
  <div class="tabs" id="modlar">
@@ -381,7 +381,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
   var parityF = function (d) { return d % 2 === 0 ? d + 2 : d - 1; };
 
   var RULES = {
-    same:     { name: 'Aynı',           fn: function (a) { return mp(a, function (d) { return d; }); }, hint: 'Makine sayıyı hiç değiştirmez: ne koyarsan aynısı çıkar.', story: 'Merhaba! Ben Pıt. Bu makine sayıları gizli bir kurala göre değiştirir. Birkaç sayı dene, ne olduğunu gör!' },
+    same:     { name: 'Aynı',           fn: function (a) { return mp(a, function (d) { return d; }); }, hint: 'Makine sayıyı hiç değiştirmez: ne koyarsan aynısı çıkar.', story: 'Merhaba! Ben Mia. Bu makine sayıları gizli bir kurala göre değiştirir. Birkaç sayı dene, ne olduğunu gör!' },
     add2:     { name: 'Artı İki',       fn: function (a) { return mp(a, function (d) { return d + 2; }); }, hint: 'Makine her sayıya 2 ekler. 9 koyarsan 1 çıkar (10 olmaz, başa döner).', story: 'Bu makine biraz yaramaz! Koyduğun sayıya bir şey ekliyor. Kaç ekliyor, bulabilir misin?' },
     sub1:     { name: 'Eksi Bir',       fn: function (a) { return mp(a, function (d) { return d - 1; }); }, hint: 'Makine her sayıdan 1 çıkarır. 0 koyarsan 9 çıkar (başa döner).', story: 'Bu makine sayıları küçültüyor! Denemelerle kuralı yakala, sonra sandığı aç.' },
     pos:      { name: 'Sıra Makinesi',  fn: function (a) { return mp(a, function (d, i) { return d + i; }); }, hint: 'Birinci sıraya +0, ikinciye +1, üçüncüye +2 (dördüncüye +3) ekler.', story: 'Dikkat! Bu makine sayının kaçıncı sırada olduğuna bakıyor. Aynı sayıyı farklı sıralara koyup dene!' },
