@@ -157,6 +157,7 @@ h1{margin:0;font-size:26px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);line-h
 .hide{display:none!important}
 .sw{position:relative}
 .kbin{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;font-size:16px;cursor:pointer;z-index:2;caret-color:transparent;background:transparent}
+.kbbtn{display:block;margin:6px auto 0;min-height:44px;font-size:15px}
 .sw:focus-within .slots{outline:3px solid var(--c2);outline-offset:2px}
 .overlay{overflow:auto}.fcard{margin:auto}.cardpre{user-select:text;-webkit-user-select:text}
 .sonrow{display:flex;gap:8px;margin-top:8px}.sonrow .big{margin:0}.pay{background:linear-gradient(#0ea5e9,#0369a1);flex:0 0 36%}
@@ -279,7 +280,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
    <div class="card machine">
     <h2>🎛️ Makine</h2>
     <div class="mbox" id="mbox">⚙️</div>
-    <div class="sw"><div class="slots active" id="girisSlots"></div><input class="kbin" id="kbGiris" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Makineye sayı yaz" value=" "></div>
+    <div class="sw"><div class="slots active" id="girisSlots"></div><input class="kbin" id="kbGiris" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Makineye sayı yaz" value=" "></div><button class="chip kbbtn" type="button" data-kb="giris">⌨️ Sayı Klavyesini Aç</button>
     <div class="msg" id="mMsg">Aşağıdan sayılara dokun, makineye koy!</div>
     <div class="row">
      <button class="big del" id="sil">⌫ Sil</button>
@@ -294,7 +295,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     <div class="label">Sandığın kilidi şu sayıları istiyor (makineden çıkan sayılar):</div>
     <div class="slots" id="hedef"></div>
     <div class="label">Makineye hangi sayıları koymalısın? Buraya yaz:</div>
-    <div class="sw"><div class="slots" id="tahminSlots"></div><input class="kbin" id="kbTahmin" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Sandık için sayı yaz" value=" "></div>
+    <div class="sw"><div class="slots" id="tahminSlots"></div><input class="kbin" id="kbTahmin" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Sandık için sayı yaz" value=" "></div><button class="chip kbbtn" type="button" data-kb="tahmin">⌨️ Sayı Klavyesini Aç</button>
     <div class="msg" id="sMsg"></div>
     <div class="row">
      <button class="big hint" id="ipucu">💡 İpucu</button>
@@ -309,7 +310,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     <div class="label">2) Sandık kaç sayılı olsun?</div>
     <div class="chips" id="boyChips"></div>
     <div class="label">3) Sandığın gizli sayılarını yaz:</div>
-    <div class="sw"><div class="slots active" id="yapSlots"></div><input class="kbin" id="kbYap" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Gizli sayıları yaz" value=" "></div>
+    <div class="sw"><div class="slots active" id="yapSlots"></div><input class="kbin" id="kbYap" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Gizli sayıları yaz" value=" "></div><button class="chip kbbtn" type="button" data-kb="yap">⌨️ Sayı Klavyesini Aç</button>
     <div class="row"><button class="big del" id="yapSil">⌫ Sil</button><button class="big open" id="yapUret">🔗 Bağlantı Yap</button></div>
     <div id="yapSonuc" class="hide" style="margin-top:10px">
      <div class="label">Bu bağlantıyı arkadaşlarına, ailene veya sınıfa gönder:</div>
@@ -802,10 +803,12 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
       inp.value = ' ';
     });
   }
+  function kbDokun(grup) { aktif = grup; cizSlotlar(); kbOdak(grup); }
   function kbOdak(grup) { var f = $(grup === 'giris' ? 'kbGiris' : grup === 'tahmin' ? 'kbTahmin' : 'kbYap'); if (f) f.focus(); }
 
   function kur() {
     kbBagla('kbGiris', 'giris'); kbBagla('kbTahmin', 'tahmin'); kbBagla('kbYap', 'yap');
+    Array.prototype.forEach.call(document.querySelectorAll('.kbbtn'), function (b) { b.addEventListener('click', function () { kbDokun(b.getAttribute('data-kb')); }); });
     var pad = $('pad');
     for (var d = 0; d <= 9; d++) {
       (function (d) {
@@ -813,9 +816,9 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
         b.setAttribute('aria-label', 'Sayı ' + d); b.onclick = function () { sayiEkle(d); }; pad.appendChild(b);
       })(d);
     }
-    $('girisSlots').onclick = function () { aktif = 'giris'; cizSlotlar(); };
-    $('tahminSlots').onclick = function () { aktif = 'tahmin'; cizSlotlar(); };
-    $('yapSlots').onclick = function () { aktif = 'yap'; cizSlotlar(); };
+    $('girisSlots').onclick = function () { kbDokun('giris'); };
+    $('tahminSlots').onclick = function () { kbDokun('tahmin'); };
+    $('yapSlots').onclick = function () { kbDokun('yap'); };
     $('sil').onclick = function () { (aktif === 'giris' ? giris : tahmin).pop(); cizSlotlar(); };
     $('yapSil').onclick = function () { yap.sayilar.pop(); cizSlotlar(); };
     $('yapUret').onclick = yapUret;

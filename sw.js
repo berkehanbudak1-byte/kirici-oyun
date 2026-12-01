@@ -1,7 +1,7 @@
 // Sihirli Makine: çevrimdışı servis çalışanı.
-// Strateji: önbellek öncelikli; arka planda yenileme (stale-while-revalidate). Ağ yoksa oyun yine açılır.
+// Strateji: sayfa (HTML) için önce ağ (güncelleme hemen gelir), ağ yoksa önbellek; diğer dosyalar önbellek öncelikli + arka planda yenileme. Ağ yoksa oyun yine açılır.
 // Sürüm değişince eski önbellek silinir. Hiçbir kullanıcı verisi saklanmaz ya da gönderilmez.
-const SURUM = 'sihirli-makine-v1';
+const SURUM = 'sihirli-makine-v2';
 const DOSYALAR = [
   './',
   './index.html',
@@ -36,6 +36,21 @@ self.addEventListener('fetch', (olay) => {
   if (istek.method !== 'GET') return;
   const adres = new URL(istek.url);
   if (adres.origin !== self.location.origin) return; // yalnızca kendi dosyalarımız
+
+  if (istek.mode === 'navigate') {
+    olay.respondWith(
+      fetch(istek)
+        .then((yanit) => {
+          if (yanit && yanit.ok && yanit.type === 'basic') {
+            const kopya = yanit.clone();
+            caches.open(SURUM).then((onbellek) => onbellek.put('./index.html', kopya));
+          }
+          return yanit;
+        })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
 
   olay.respondWith(
     caches.match(istek, { ignoreSearch: true }).then((onbellekte) => {
