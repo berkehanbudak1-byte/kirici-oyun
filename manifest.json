@@ -1,20 +1,20 @@
 {
-  "name": "Kırıcı",
-  "short_name": "Kırıcı",
-  "description": "Tersine mühendislik mantığını keşfettiğin çevrimdışı bir bulmaca oyunu.",
+  "id": "./",
+  "name": "Sihirli Makine",
+  "short_name": "Sihirli Makine",
+  "description": "Mia ile sayıların sırrını bul! Çocuklar için ücretsiz, reklamsız ve çevrimdışı matematik ve örüntü oyunu.",
   "lang": "tr",
-  "start_url": "./index.html",
+  "dir": "ltr",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0a0e0b",
-  "theme_color": "#0a0e0b",
+  "background_color": "#38bdf8",
+  "theme_color": "#7c3aed",
+  "categories": ["education", "games", "kids"],
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }

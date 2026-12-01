@@ -84,6 +84,12 @@
 </script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sihirli Makine">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{--c1:#38bdf8;--c2:#6366f1;--ink:#1e1b4b;--card:#ffffffee;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -805,6 +811,10 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     window.addEventListener('hashchange', function () { var c = decodeCustom(location.hash); if (c) ozelBaslat(c); });
     var c0 = decodeCustom(location.hash);
     if (c0) ozelBaslat(c0); else { modGoster('seviye'); baslat(LEVELS[nextLevelId(durum.cozuldu) - 1], 'seviye'); }
+  }
+  /* Çevrimdışı kullanım için servis çalışanı (yalnızca https ve localhost'ta çalışır) */
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
 })();
