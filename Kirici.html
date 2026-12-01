@@ -19,9 +19,15 @@ header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .mascot{font-size:44px;animation:bob 2.2s ease-in-out infinite}
 h1{margin:0;font-size:26px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);line-height:1.1}
 .sub{color:#fff;opacity:.95;font-size:14px}
-.top-r{margin-left:auto;display:flex;gap:8px;align-items:center}
-.pill{background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:18px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
-.snd{background:#fff;border:0;border-radius:999px;width:48px;height:48px;font-size:24px;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
+.top-r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.pill{background:#fff;border-radius:999px;padding:8px 12px;font-weight:800;font-size:16px;box-shadow:0 3px 0 rgba(0,0,0,.15);white-space:nowrap}
+.snd{background:#fff;border:0;border-radius:999px;width:46px;height:46px;font-size:22px;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tab{flex:1;min-height:50px;border:0;border-radius:16px;background:#ffffffaa;font-weight:800;font-size:14px;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.tab.on{background:#fff;outline:3px solid var(--c2)}
+.packs{display:flex;gap:6px;margin-bottom:8px}
+.pk{flex:1;min-height:44px;border:0;border-radius:14px;background:#ffffff88;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer}
+.pk.on{background:#fff;outline:3px solid var(--c2)}
 .levels{display:flex;gap:8px;margin-bottom:12px}
 .lv{flex:1;min-height:62px;border:0;border-radius:18px;font-weight:800;font-size:18px;color:#fff;cursor:pointer;
  box-shadow:0 4px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .1s}
@@ -37,9 +43,9 @@ h1{margin:0;font-size:26px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);line-h
 .machine{text-align:center}
 .mbox{display:inline-block;font-size:70px;transition:transform .2s}
 .mbox.go{animation:wiggle .6s ease-in-out}
-.slots{display:flex;gap:10px;justify-content:center;margin:10px 0;min-height:72px;padding:4px;border-radius:20px;border:3px solid transparent}
+.slots{display:flex;gap:8px;justify-content:center;margin:10px 0;min-height:72px;padding:4px;border-radius:20px;border:3px solid transparent}
 .slots.active{border-color:var(--c2);background:#f5f3ff}
-.slot,.tile{width:64px;height:72px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+.slot,.tile{width:60px;height:72px;border-radius:18px;display:flex;align-items:center;justify-content:center;
  font-size:34px;font-weight:900;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
 .slot{background:#e5e7eb;color:#9ca3af;border:3px dashed #cbd5e1;box-shadow:none}
 .tile.ok{outline:4px solid #22c55e}.tile.bad{outline:4px solid #ef4444;animation:shake .4s}
@@ -48,17 +54,23 @@ h1{margin:0;font-size:26px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);line-h
  box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .08s}
 .key:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
 .row{display:flex;gap:10px}
-.big{flex:1;min-height:60px;border:0;border-radius:18px;font-size:20px;font-weight:900;color:#fff;cursor:pointer;
+.big{flex:1;min-height:60px;border:0;border-radius:18px;font-size:19px;font-weight:900;color:#fff;cursor:pointer;
  box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .08s}
 .big:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
 .run{background:linear-gradient(#f97316,#ea580c)}.del{background:linear-gradient(#94a3b8,#64748b)}
 .open{background:linear-gradient(#22c55e,#15803d)}.hint{background:linear-gradient(#facc15,#ca8a04);color:#422006}
-.log{max-height:260px;overflow:auto}
-.lrow{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0}
-.lrow .tile{width:44px;height:50px;font-size:24px;border-radius:12px}
-.arrow{font-size:26px}
+.log{max-height:240px;overflow:auto}
+.lrow{display:flex;align-items:center;justify-content:center;gap:5px;margin:8px 0}
+.lrow .tile{width:40px;height:48px;font-size:22px;border-radius:12px}
+.arrow{font-size:24px}
 .label{font-size:15px;margin:2px 0}
 .msg{min-height:26px;font-size:17px;font-weight:800;text-align:center;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{min-height:44px;padding:0 12px;border:0;border-radius:14px;background:#e0e7ff;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--c2);color:#fff}
+.linkbox{width:100%;min-height:48px;border-radius:12px;border:2px solid #c7d2fe;padding:8px;font-size:13px;word-break:break-all;background:#fff}
+.banner{background:#fef3c7;border-radius:16px;padding:10px 14px;margin-bottom:12px;font-weight:800;text-align:center}
+.hide{display:none!important}
 details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
 .confetti{position:fixed;top:-20px;font-size:26px;pointer-events:none;animation:fall 2.2s linear forwards;z-index:50}
 .d0{background:#ef4444}.d1{background:#f97316}.d2{background:#eab308;color:#422006}.d3{background:#22c55e}.d4{background:#14b8a6}
@@ -75,41 +87,68 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
  <header>
   <div class="mascot" aria-hidden="true">🤖</div>
   <div><h1>Sihirli Makine</h1><div class="sub">Pıt ile sayıların sırrını bul!</div></div>
-  <div class="top-r"><div class="pill" id="toplam">⭐ 0</div><button class="snd" id="ses" aria-label="Ses aç kapat">🔊</button></div>
+  <div class="top-r"><div class="pill" id="seri" title="Günlük seri">🔥 0</div><div class="pill" id="toplam">⭐ 0</div><button class="snd" id="ses" aria-label="Ses aç kapat">🔊</button></div>
  </header>
- <div class="levels" id="seviyeler"></div>
- <div class="card"><div class="say"><div class="face">🤖</div><div class="story" id="hikaye"></div></div></div>
- <div class="card machine">
-  <h2>🎛️ Makine</h2>
-  <div class="mbox" id="mbox">⚙️</div>
-  <div class="slots active" id="girisSlots"></div>
-  <div class="msg" id="mMsg">Aşağıdan sayılara dokun, makineye koy!</div>
-  <div class="row">
-   <button class="big del" id="sil">⌫ Sil</button>
-   <button class="big run" id="calistir">▶ Çalıştır</button>
-  </div>
-  <div class="log" id="gunluk"></div>
+ <div class="tabs" id="modlar">
+  <button class="tab on" data-mod="seviye">🎮 Seviyeler</button>
+  <button class="tab" data-mod="gunluk">📅 Günün Makinesi</button>
+  <button class="tab" data-mod="yap">🛠️ Kendi Makinen</button>
  </div>
- <div class="card">
-  <h2>🎁 Sandık</h2>
-  <div class="label">Sandığın kilidi şu sayıları istiyor (makineden çıkan sayılar):</div>
-  <div class="slots" id="hedef"></div>
-  <div class="label">Makineye hangi sayıları koymalısın? Buraya yaz:</div>
-  <div class="slots" id="tahminSlots"></div>
-  <div class="msg" id="sMsg"></div>
-  <div class="row">
-   <button class="big hint" id="ipucu">💡 İpucu (−1 ⭐)</button>
-   <button class="big open" id="ac">🔓 Sandığı Aç</button>
+ <div id="banner" class="banner hide"></div>
+ <div id="seviyeAlani">
+  <div class="packs" id="paketler"></div>
+  <div class="levels" id="seviyeler"></div>
+ </div>
+ <div id="oyunAlani">
+  <div class="card"><div class="say"><div class="face">🤖</div><div class="story" id="hikaye"></div></div></div>
+  <div class="card machine">
+   <h2>🎛️ Makine</h2>
+   <div class="mbox" id="mbox">⚙️</div>
+   <div class="slots active" id="girisSlots"></div>
+   <div class="msg" id="mMsg">Aşağıdan sayılara dokun, makineye koy!</div>
+   <div class="row">
+    <button class="big del" id="sil">⌫ Sil</button>
+    <button class="big run" id="calistir">▶ Çalıştır</button>
+   </div>
+   <div class="log" id="gunluk"></div>
   </div>
+  <div class="card">
+   <h2>🎁 Sandık</h2>
+   <div class="label">Sandığın kilidi şu sayıları istiyor (makineden çıkan sayılar):</div>
+   <div class="slots" id="hedef"></div>
+   <div class="label">Makineye hangi sayıları koymalısın? Buraya yaz:</div>
+   <div class="slots" id="tahminSlots"></div>
+   <div class="msg" id="sMsg"></div>
+   <div class="row">
+    <button class="big hint" id="ipucu">💡 İpucu</button>
+    <button class="big open" id="ac">🔓 Sandığı Aç</button>
+   </div>
+  </div>
+ </div>
+ <div id="yapAlani" class="card hide">
+  <h2>🛠️ Kendi Makineni Yap</h2>
+  <div class="label">1) Gizli kuralını seç (bu kuralı sadece sen bilirsin):</div>
+  <div class="chips" id="kuralChips"></div>
+  <div class="label">2) Sandık kaç sayılı olsun?</div>
+  <div class="chips" id="boyChips"></div>
+  <div class="label">3) Sandığın gizli sayılarını yaz:</div>
+  <div class="slots active" id="yapSlots"></div>
+  <div class="row"><button class="big del" id="yapSil">⌫ Sil</button><button class="big open" id="yapUret">🔗 Bağlantı Yap</button></div>
+  <div id="yapSonuc" class="hide" style="margin-top:10px">
+   <div class="label">Bu bağlantıyı arkadaşlarına, ailene veya sınıfa gönder:</div>
+   <div class="linkbox" id="yapLink"></div>
+   <div class="row" style="margin-top:8px"><button class="big run" id="yapKopyala">📋 Kopyala</button><button class="big open" id="yapDene">▶ Dene</button></div>
+  </div>
+  <div class="msg" id="yMsg"></div>
  </div>
  <div class="card">
   <h2>🔢 Sayılar</h2>
   <div class="pad" id="pad"></div>
-  <div class="label" style="font-size:13px">Yazmak istediğin kutuya (Makine ya da Sandık) dokun, sonra sayıya bas.</div>
+  <div class="label" style="font-size:13px">Yazmak istediğin kutuya dokun, sonra sayıya bas.</div>
  </div>
  <div class="card">
   <details><summary>👪 Ebeveynler için</summary>
-   <p>Bu oyun çocuklara örüntü bulmayı, girdi–çıktı ilişkisini ve tersten düşünmeyi öğretir. Çocuk makineyi dener, kuralı fark eder, sonra sandığı açmak için kuralı tersine çevirir. Oyun çevrimdışı çalışır; reklam, bağlantı ya da kişisel veri yoktur. Yıldızlar yalnızca bu cihazda saklanır.</p>
+   <p>Bu oyun çocuklara örüntü bulmayı, girdi–çıktı ilişkisini ve tersten düşünmeyi öğretir. Çocuk makineyi dener, kuralı fark eder, sonra sandığı açmak için kuralı tersine çevirir. Oyun çevrimdışı çalışır; reklam, bağlantı ya da kişisel veri yoktur. Yıldızlar ve seri yalnızca bu cihazda saklanır. "Kendi Makineni Yap" bağlantısı yalnızca seçilen kuralı ve sandık sayılarını içerir.</p>
   </details>
   <button class="big del" id="sifirla" style="margin-top:8px;min-height:48px;font-size:15px">Kayıtları sıfırla</button>
  </div>
@@ -119,44 +158,74 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
   'use strict';
   var kok = typeof window !== 'undefined' ? window : {};
 
-  /* ---------- Saf mantık (Node ile test edilir) ---------- */
-  var LEVELS = [
-    { id: 1, name: 'Aynı Makine', color: ['#38bdf8', '#6366f1'], story: 'Merhaba! Ben Pıt. Bu makine sayıları gizli bir kurala göre değiştirir. Birkaç sayı dene, ne olduğunu gör!', hint: 'Bu makine sayıyı hiç değiştirmez: ne koyarsan aynısı çıkar.' },
-    { id: 2, name: 'Artı İki', color: ['#4ade80', '#0d9488'], story: 'Bu makine biraz yaramaz! Koyduğun sayıya bir şey ekliyor. Kaç ekliyor, bulabilir misin?', hint: 'Makine her sayıya 2 ekler. 9 koyarsan 1 çıkar (10 olmaz, başa döner).' },
-    { id: 3, name: 'Eksi Bir', color: ['#fb923c', '#dc2626'], story: 'Bu makine sayıları küçültüyor! Denemelerle kuralı yakala, sonra sandığı aç.', hint: 'Makine her sayıdan 1 çıkarır. 0 koyarsan 9 çıkar (başa döner).' },
-    { id: 4, name: 'Sıra Makinesi', color: ['#c084fc', '#7c3aed'], story: 'Dikkat! Bu makine sayının kaçıncı sırada olduğuna bakıyor. Aynı sayıyı farklı sıralara koyup dene!', hint: 'Birinci sıraya +0, ikinciye +1, üçüncüye +2 ekler.' },
-    { id: 5, name: 'Renkli Karışık', color: ['#f472b6', '#f59e0b'], story: 'Son makine! İçinde iki kural birden var. Sabırlı ol, sen yaparsın!', hint: 'Her sayıya 3 ekler, sonra sırasını çıkarır (1. sıra 0, 2. sıra 1, 3. sıra 2).' }
-  ];
-  var N = 3;
+  /* ======================= Saf mantık (Node ile test edilir) ======================= */
+  function m10(x) { return ((x % 10) + 10) % 10; }
+  function mp(arr, f) { return arr.map(function (d, i) { return f(d, i); }); }
+  function rotate(a) { return a.map(function (_, i) { return a[(i + 1) % a.length]; }); }
+  function rev(a) { return a.slice().reverse(); }
+  var parityF = function (d) { return d % 2 === 0 ? d + 2 : d - 1; };
 
-  function mod10(x) { return ((x % 10) + 10) % 10; }
-  function ruleOf(level, d, i) {
-    switch (level) {
-      case 1: return d;
-      case 2: return d + 2;
-      case 3: return d - 1;
-      case 4: return d + i;
-      case 5: return d + 3 - i;
-      default: throw new RangeError('seviye 1-5 olmalı');
-    }
+  /* Kural tablosu: yeni kural eklemek tek satır */
+  var RULES = {
+    same:     { name: 'Aynı',           fn: function (a) { return mp(a, function (d) { return d; }); }, hint: 'Makine sayıyı hiç değiştirmez: ne koyarsan aynısı çıkar.', story: 'Merhaba! Ben Pıt. Bu makine sayıları gizli bir kurala göre değiştirir. Birkaç sayı dene, ne olduğunu gör!' },
+    add2:     { name: 'Artı İki',       fn: function (a) { return mp(a, function (d) { return d + 2; }); }, hint: 'Makine her sayıya 2 ekler. 9 koyarsan 1 çıkar (10 olmaz, başa döner).', story: 'Bu makine biraz yaramaz! Koyduğun sayıya bir şey ekliyor. Kaç ekliyor, bulabilir misin?' },
+    sub1:     { name: 'Eksi Bir',       fn: function (a) { return mp(a, function (d) { return d - 1; }); }, hint: 'Makine her sayıdan 1 çıkarır. 0 koyarsan 9 çıkar (başa döner).', story: 'Bu makine sayıları küçültüyor! Denemelerle kuralı yakala, sonra sandığı aç.' },
+    pos:      { name: 'Sıra Makinesi',  fn: function (a) { return mp(a, function (d, i) { return d + i; }); }, hint: 'Birinci sıraya +0, ikinciye +1, üçüncüye +2 (dördüncüye +3) ekler.', story: 'Dikkat! Bu makine sayının kaçıncı sırada olduğuna bakıyor. Aynı sayıyı farklı sıralara koyup dene!' },
+    mix:      { name: 'Karışık',        fn: function (a) { return mp(a, function (d, i) { return d + 3 - i; }); }, hint: 'Her sayıya 3 ekler, sonra sırasını çıkarır (1. sıra 0, 2. sıra 1, 3. sıra 2).', story: 'İçinde iki kural birden var. Sabırlı ol, sen yaparsın!' },
+    double:   { name: 'İki Katı',       fn: function (a) { return mp(a, function (d) { return d * 2; }); }, hint: 'Makine sayıyı 2 ile çarpar. 10 olursa sadece son rakam kalır (7 koyarsan 14 → 4).', story: 'Bu makine sayıları büyütüyor! Ama 9’dan sonra başa dönüyor. Hangi sayılar aynı çıkıyor?' },
+    parity:   { name: 'Tek / Çift',     fn: function (a) { return mp(a, parityF); }, hint: 'Çift sayıya 2 ekler, tek sayıdan 1 çıkarır.', story: 'Bu makine tek ve çift sayılara farklı davranıyor. Önce 2 ve 3’ü dene!' },
+    alt:      { name: 'Artı Eksi',      fn: function (a) { return mp(a, function (d, i) { return d + (i % 2 === 0 ? 1 : -1); }); }, hint: 'Birinci sıraya +1, ikinciye −1, üçüncüye +1, dördüncüye −1.', story: 'Bu makine bir ekliyor, bir çıkarıyor, sırayla! Aynı sayıyı iki sıraya koy bak.' },
+    rotate:   { name: 'Kaydır',         fn: function (a) { return rotate(a); }, hint: 'Sayılar sola kayar: ilk sayı en sona gider.', story: 'Bu makine sayıları değiştirmiyor, yerlerini değiştiriyor! Kim nereye gidiyor?' },
+    dblpos:   { name: 'Katı ve Sıra',   fn: function (a) { return mp(a, function (d, i) { return d * 2 + i; }); }, hint: 'Her sayıyı 2 ile çarpar, sonra sırasını ekler.', story: 'İki kural bir arada: büyütme ve sıra. Tek sayıyla başlayıp yavaş yavaş keşfet!' },
+    reverse:  { name: 'Ters Makine',    fn: function (a) { return rev(a); }, hint: 'Sayıların sırasını tersine çevirir: son sayı başa gelir.', story: 'Usta seviyesine hoş geldin! Bu makine sayıları tersine çeviriyor. Sandık sayısı artık dört!' },
+    revadd:   { name: 'Ters ve Bir',    fn: function (a) { return mp(rev(a), function (d) { return d + 1; }); }, hint: 'Sırayı ters çevirir, sonra her sayıya 1 ekler.', story: 'Ters çevir ve bir ekle. Önce sırayı, sonra sayıyı düşün!' },
+    rotadd:   { name: 'Kaydır ve İki',  fn: function (a) { return mp(rotate(a), function (d) { return d + 2; }); }, hint: 'Sayılar sola kayar, sonra her sayıya 2 eklenir.', story: 'Kaydırma ve toplama birlikte. Bir sayıyı takip et, nereye gidiyor?' },
+    parityrev:{ name: 'Tek Çift Ters',  fn: function (a) { return rev(mp(a, parityF)); }, hint: 'Çift sayıya 2 ekler, tek sayıdan 1 çıkarır, sonra sırayı ters çevirir.', story: 'Üç adımlı bir makine! Adımları tek tek bulmaya çalış.' },
+    dblrot:   { name: 'Katla ve Kaydır',fn: function (a) { return rotate(mp(a, function (d) { return d * 2; })); }, hint: 'Her sayıyı 2 ile çarpar, sonra sayıları sola kaydırır.', story: 'Önce büyütüyor, sonra kaydırıyor. Neredeyse bir sihirbaz!' },
+    mixrev:   { name: 'Büyük Karışık',  fn: function (a) { return rev(mp(a, function (d, i) { return d + 3 - i; })); }, hint: 'Her sayıya 3 ekler, sırasını çıkarır, sonra sırayı ters çevirir.', story: 'Son makine! Üç kural bir arada. Sen bir usta kaşifsin!' }
+  };
+  var PAKETLER = [
+    { id: 'baslangic', name: '🌱 Başlangıç', n: 3, kurallar: ['same', 'add2', 'sub1', 'pos', 'mix'], renk: [['#38bdf8', '#6366f1'], ['#4ade80', '#0d9488'], ['#fb923c', '#dc2626'], ['#c084fc', '#7c3aed'], ['#f472b6', '#f59e0b']] },
+    { id: 'kasif', name: '🧭 Kaşif', n: 3, kurallar: ['double', 'parity', 'alt', 'rotate', 'dblpos'], renk: [['#22d3ee', '#2563eb'], ['#a3e635', '#16a34a'], ['#fbbf24', '#ea580c'], ['#f472b6', '#9333ea'], ['#2dd4bf', '#4f46e5']] },
+    { id: 'usta', name: '🏆 Usta', n: 4, kurallar: ['reverse', 'revadd', 'rotadd', 'parityrev', 'dblrot', 'mixrev'], renk: [['#818cf8', '#1e1b4b'], ['#f87171', '#7f1d1d'], ['#34d399', '#064e3b'], ['#fb7185', '#4c0519'], ['#fbbf24', '#78350f'], ['#e879f9', '#1e1b4b']] }
+  ];
+  var LEVELS = [];
+  PAKETLER.forEach(function (p) {
+    p.kurallar.forEach(function (rid, k) {
+      var r = RULES[rid];
+      LEVELS.push({ id: LEVELS.length + 1, pack: p.id, rule: rid, n: p.n, name: r.name, color: p.renk[k], story: r.story, hint: r.hint });
+    });
+  });
+  var RULE_IDS = Object.keys(RULES);
+  var BOYLAR = [3, 4];
+
+  function customLevel(ruleId, n) {
+    if (!Object.prototype.hasOwnProperty.call(RULES, ruleId)) throw new RangeError('bilinmeyen kural');
+    if (BOYLAR.indexOf(n) < 0) throw new RangeError('boy 3 veya 4 olmalı');
+    var r = RULES[ruleId];
+    return { id: 'ozel', pack: 'ozel', rule: ruleId, n: n, name: r.name, color: ['#fbbf24', '#ef4444'], story: 'Bir arkadaşın bu makineyi senin için yaptı! Kuralı bul, sandığı aç.', hint: r.hint };
+  }
+  function getLevel(arg) {
+    if (arg && typeof arg === 'object' && arg.rule) return arg;
+    if (typeof arg !== 'number' || arg !== Math.floor(arg) || arg < 1 || arg > LEVELS.length) throw new RangeError('geçersiz seviye');
+    return LEVELS[arg - 1];
   }
   function machine(input, level) {
-    if (!Array.isArray(input) || input.length < 1 || input.length > N) throw new RangeError('1-3 sayı gerekli');
-    return input.map(function (d, i) {
-      if (!(d >= 0 && d <= 9) || d !== Math.floor(d)) throw new TypeError('sayı 0-9 olmalı');
-      return mod10(ruleOf(level, d, i));
-    });
+    var L = getLevel(level);
+    if (!Array.isArray(input) || input.length < 1 || input.length > L.n) throw new RangeError('1-' + L.n + ' sayı gerekli');
+    input.forEach(function (d) { if (!(d >= 0 && d <= 9) || d !== Math.floor(d)) throw new TypeError('sayı 0-9 olmalı'); });
+    return RULES[L.rule].fn(input).map(m10);
   }
   function newPuzzle(level, rng) {
-    ruleOf(level, 0, 0);
-    var r = rng || Math.random, chest = [];
-    for (var i = 0; i < N; i++) chest.push(Math.floor(r() * 10));
+    var L = getLevel(level), r = rng || Math.random, chest = [];
+    for (var i = 0; i < L.n; i++) chest.push(Math.floor(r() * 10));
     return { chest: chest };
   }
   function chestTarget(puzzle, level) { return machine(puzzle.chest, level); }
   function solve(puzzle, level, guess) {
-    if (!Array.isArray(guess) || guess.length !== N) return false;
-    var o = machine(guess, level), t = chestTarget(puzzle, level);
+    var L = getLevel(level);
+    if (!Array.isArray(guess) || guess.length !== L.n) return false;
+    var o = machine(guess, L), t = chestTarget(puzzle, L);
     return o.every(function (v, i) { return v === t[i]; });
   }
   function feedback(guess, level, puzzle) {
@@ -164,25 +233,77 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     return o.map(function (v, i) { return v === t[i]; });
   }
   function stars(runs) { return runs <= 4 ? 3 : (runs <= 8 ? 2 : 1); }
-  function hintText(level) { ruleOf(level, 0, 0); return LEVELS[level - 1].hint; }
+  function hintText(level) { return getLevel(level).hint; }
 
-  kok.SIHIR = { LEVELS: LEVELS, newPuzzle: newPuzzle, machine: machine, chestTarget: chestTarget,
-    solve: solve, feedback: feedback, stars: stars, hintText: hintText };
+  /* ---- Günün Makinesi: tarihten deterministik ---- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dateKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function dayBefore(key) {
+    var p = key.split('-'); return dateKey(new Date(+p[0], +p[1] - 1, +p[2] - 1));
+  }
+  function seedOf(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15;
+    return h >>> 0;
+  }
+  function mulberry(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var x = Math.imul(a ^ a >>> 15, 1 | a); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x;
+      return ((x ^ x >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function dailyPuzzle(key) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) throw new TypeError('tarih YYYY-AA-GG olmalı');
+    var h = seedOf('sihirli-makine:' + key);
+    var level = 1 + (h % LEVELS.length);
+    return { level: level, puzzle: newPuzzle(level, mulberry(h ^ 0x9e3779b9)) };
+  }
+  function nextStreak(son, seri, bugun) {
+    if (son === bugun) return seri;
+    if (son === dayBefore(bugun)) return seri + 1;
+    return 1;
+  }
+  function shownStreak(son, seri, bugun) {
+    return (son === bugun || son === dayBefore(bugun)) ? seri : 0;
+  }
+
+  /* ---- Kendi Makineni Yap: bağlantı kodu (#m=kural~sayılar) ---- */
+  function encodeCustom(ruleId, digits) {
+    customLevel(ruleId, digits.length);
+    digits.forEach(function (d) { if (!(d >= 0 && d <= 9) || d !== Math.floor(d)) throw new TypeError('sayı 0-9 olmalı'); });
+    return '#m=' + ruleId + '~' + digits.join('');
+  }
+  function decodeCustom(hash) {
+    var m = /^#m=([a-z0-9]{2,12})~([0-9]{3,4})$/.exec(typeof hash === 'string' ? hash : '');
+    if (!m || !Object.prototype.hasOwnProperty.call(RULES, m[1])) return null;
+    return { rule: m[1], chest: m[2].split('').map(Number) };
+  }
+
+  kok.SIHIR = { LEVELS: LEVELS, RULES: RULES, PAKETLER: PAKETLER, newPuzzle: newPuzzle, machine: machine, chestTarget: chestTarget,
+    solve: solve, feedback: feedback, stars: stars, hintText: hintText, customLevel: customLevel,
+    dateKey: dateKey, dayBefore: dayBefore, seedOf: seedOf, mulberry: mulberry, dailyPuzzle: dailyPuzzle,
+    nextStreak: nextStreak, shownStreak: shownStreak, encodeCustom: encodeCustom, decodeCustom: decodeCustom };
 
   if (typeof document === 'undefined') return;
 
-  /* ---------- Arayüz ---------- */
+  /* ======================= Arayüz ======================= */
   var $ = function (id) { return document.getElementById(id); };
-  var KEY = 'sihir.v1';
-  var durum = { yildiz: {}, cozuldu: {}, harcanan: 0 };
-  try { var k = JSON.parse(localStorage.getItem(KEY) || 'null'); if (k && k.yildiz) durum = k; } catch (e) {}
+  var KEY = 'sihir.v2';
+  var durum = { yildiz: {}, cozuldu: {}, harcanan: 0, gunluk: { son: '', seri: 0, enIyi: 0, bitenTarih: '' } };
+  try {
+    var k = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem('sihir.v1') || 'null');
+    if (k && k.yildiz) { durum.yildiz = k.yildiz; durum.cozuldu = k.cozuldu || {}; durum.harcanan = k.harcanan || 0; if (k.gunluk) durum.gunluk = k.gunluk; }
+  } catch (e) {}
   function kaydet() { try { localStorage.setItem(KEY, JSON.stringify(durum)); } catch (e) {} }
 
-  var seviye = 1, bulmaca, giris = [], tahmin = [], aktif = 'giris', kosu = 0, ipucuSayisi = 0, sesAcik = true, ac = null;
+  var mod = 'seviye', paket = 'baslangic', L, bulmaca, giris = [], tahmin = [], aktif = 'giris', kosu = 0, ipucuSayisi = 0, sesAcik = true, ac = null;
+  var yap = { kural: 'same', n: 3, sayilar: [] }, yapLink = '';
 
-  function toplamYildiz() {
-    var t = 0; for (var k in durum.yildiz) t += durum.yildiz[k]; return Math.max(0, t - (durum.harcanan || 0));
-  }
+  function bugun() { return dateKey(new Date()); }
+  function toplamYildiz() { var t = 0; for (var q in durum.yildiz) t += durum.yildiz[q]; return Math.max(0, t - (durum.harcanan || 0)); }
   function bip(f, s) {
     if (!sesAcik) return;
     try {
@@ -192,55 +313,108 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
       o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + (s || 0.15));
     } catch (e) {}
   }
-  function tile(d, cls) {
-    var e = document.createElement('div'); e.className = 'tile d' + d + (cls ? ' ' + cls : ''); e.textContent = d; return e;
-  }
-  function slots(el, arr, cls) {
+  function tile(d, cls) { var e = document.createElement('div'); e.className = 'tile d' + d + (cls ? ' ' + cls : ''); e.textContent = d; return e; }
+  function slots(el, arr, cls, n) {
     el.innerHTML = '';
-    for (var i = 0; i < N; i++) {
+    for (var i = 0; i < n; i++) {
       if (i < arr.length) el.appendChild(tile(arr[i], cls && cls[i]));
       else { var s = document.createElement('div'); s.className = 'slot'; s.textContent = '?'; el.appendChild(s); }
     }
   }
+  function mesaj(id, t) { $(id).textContent = t; }
+  function yildizYazi(s) { return new Array(s + 1).join('⭐'); }
   function tema() {
-    var c = LEVELS[seviye - 1].color;
+    var c = L.color;
     document.documentElement.style.setProperty('--c1', c[0]); document.documentElement.style.setProperty('--c2', c[1]);
     document.querySelector('meta[name=theme-color]').setAttribute('content', c[1]);
   }
-  function mesaj(id, t) { $(id).textContent = t; }
+  function ustCiz() {
+    $('toplam').textContent = '⭐ ' + toplamYildiz();
+    var g = durum.gunluk; $('seri').textContent = '🔥 ' + shownStreak(g.son, g.seri, bugun());
+  }
+  function seviyeAcikMi(id) { return id === 1 || !!durum.cozuldu[id - 1]; }
   function seviyeCiz() {
+    var pk = $('paketler'); pk.innerHTML = '';
+    PAKETLER.forEach(function (p) {
+      var b = document.createElement('button'); b.className = 'pk' + (p.id === paket ? ' on' : ''); b.textContent = p.name;
+      b.onclick = function () { paket = p.id; seviyeCiz(); }; pk.appendChild(b);
+    });
     var kutu = $('seviyeler'); kutu.innerHTML = '';
-    LEVELS.forEach(function (L) {
-      var acik = L.id === 1 || durum.cozuldu[L.id - 1];
-      var b = document.createElement('button');
-      b.className = 'lv' + (L.id === seviye ? ' on' : '') + (acik ? '' : ' locked');
-      b.style.background = 'linear-gradient(' + L.color[0] + ',' + L.color[1] + ')';
-      b.innerHTML = '<span>' + (acik ? L.id : '🔒') + '</span><small>' + (new Array((durum.yildiz[L.id] || 0) + 1).join('⭐') || '&nbsp;') + '</small>';
-      b.setAttribute('aria-label', 'Seviye ' + L.id + ' ' + L.name);
-      b.onclick = function () { if (acik) baslat(L.id); else mesaj('sMsg', '🔒 Önce önceki sandığı aç!'); };
+    LEVELS.filter(function (x) { return x.pack === paket; }).forEach(function (x, idx) {
+      var acik = seviyeAcikMi(x.id), b = document.createElement('button');
+      b.className = 'lv' + (L && L.id === x.id ? ' on' : '') + (acik ? '' : ' locked');
+      b.style.background = 'linear-gradient(' + x.color[0] + ',' + x.color[1] + ')';
+      b.innerHTML = '<span>' + (acik ? (idx + 1) : '🔒') + '</span><small>' + (yildizYazi(durum.yildiz[x.id] || 0) || '&nbsp;') + '</small>';
+      b.setAttribute('aria-label', 'Seviye ' + x.id + ' ' + x.name);
+      b.onclick = function () { if (acik) baslat(x, 'seviye'); else mesaj('sMsg', '🔒 Önce önceki sandığı aç!'); };
       kutu.appendChild(b);
     });
-    $('toplam').textContent = '⭐ ' + toplamYildiz();
+    ustCiz();
   }
   function cizSlotlar() {
-    slots($('girisSlots'), giris); slots($('tahminSlots'), tahmin);
+    slots($('girisSlots'), giris, null, L.n); slots($('tahminSlots'), tahmin, null, L.n);
     $('girisSlots').className = 'slots' + (aktif === 'giris' ? ' active' : '');
     $('tahminSlots').className = 'slots' + (aktif === 'tahmin' ? ' active' : '');
+    slots($('yapSlots'), yap.sayilar, null, yap.n);
+    $('yapSlots').className = 'slots' + (aktif === 'yap' ? ' active' : '');
   }
-  function baslat(n) {
-    seviye = n; bulmaca = newPuzzle(n); giris = []; tahmin = []; kosu = 0; ipucuSayisi = 0; aktif = 'giris';
-    $('hikaye').textContent = LEVELS[n - 1].name + ': ' + LEVELS[n - 1].story;
+  function baslat(level, m, puzzle) {
+    L = level; mod = m; bulmaca = puzzle || newPuzzle(L); giris = []; tahmin = []; kosu = 0; ipucuSayisi = 0; aktif = 'giris';
+    var etiket = m === 'gunluk' ? '📅 Günün Makinesi: ' : '';
+    $('hikaye').textContent = etiket + L.name + ': ' + L.story;
     $('gunluk').innerHTML = ''; mesaj('mMsg', 'Aşağıdan sayılara dokun, makineye koy!'); mesaj('sMsg', '');
-    tema(); cizSlotlar(); slots($('hedef'), chestTarget(bulmaca, n)); seviyeCiz();
+    $('ipucu').textContent = m === 'seviye' ? '💡 İpucu (−1 ⭐)' : '💡 İpucu';
+    tema(); cizSlotlar(); slots($('hedef'), chestTarget(bulmaca, L), null, L.n); seviyeCiz();
+  }
+  function modGoster(m) {
+    document.querySelectorAll('#modlar .tab').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mod') === m); });
+    $('seviyeAlani').classList.toggle('hide', m !== 'seviye');
+    $('oyunAlani').classList.toggle('hide', m === 'yap');
+    $('yapAlani').classList.toggle('hide', m !== 'yap');
+    $('banner').classList.add('hide');
+  }
+  function gunlukBaslat() {
+    var t = bugun(), d = dailyPuzzle(t);
+    modGoster('gunluk'); baslat(LEVELS[d.level - 1], 'gunluk', d.puzzle);
+    var g = durum.gunluk;
+    $('banner').classList.remove('hide');
+    $('banner').textContent = g.bitenTarih === t ? '✅ Bugünkü makineyi çözdün! Seri: 🔥 ' + shownStreak(g.son, g.seri, t) + ' · yarın yeni makine var!' : '📅 Bugünün makinesi bütün oyuncularda aynı. Çöz ve serini büyüt! 🔥';
+  }
+  function yapGoster() {
+    modGoster('yap'); aktif = 'yap'; L = L || LEVELS[0]; yap.sayilar = []; cizYap(); cizSlotlar();
+  }
+  function cizYap() {
+    var kc = $('kuralChips'); kc.innerHTML = '';
+    RULE_IDS.forEach(function (id) {
+      var c = document.createElement('button'); c.className = 'chip' + (yap.kural === id ? ' on' : ''); c.textContent = RULES[id].name;
+      c.onclick = function () { yap.kural = id; cizYap(); }; kc.appendChild(c);
+    });
+    var bc = $('boyChips'); bc.innerHTML = '';
+    BOYLAR.forEach(function (n) {
+      var c = document.createElement('button'); c.className = 'chip' + (yap.n === n ? ' on' : ''); c.textContent = n + ' sayı';
+      c.onclick = function () { yap.n = n; yap.sayilar = []; cizYap(); cizSlotlar(); }; bc.appendChild(c);
+    });
+  }
+  function yapUret() {
+    if (yap.sayilar.length !== yap.n) { mesaj('yMsg', 'Sandık için ' + yap.n + ' sayı yaz!'); return; }
+    yapLink = location.origin + location.pathname + encodeCustom(yap.kural, yap.sayilar);
+    if (location.protocol === 'file:') yapLink = location.href.split('#')[0] + encodeCustom(yap.kural, yap.sayilar);
+    $('yapLink').textContent = yapLink; $('yapSonuc').classList.remove('hide'); mesaj('yMsg', '🎉 Bağlantı hazır!');
+  }
+  function ozelBaslat(c) {
+    var lvl = customLevel(c.rule, c.chest.length);
+    modGoster('ozel'); baslat(lvl, 'ozel', { chest: c.chest });
+    $('banner').classList.remove('hide'); $('banner').textContent = '🎁 Bir arkadaşının yaptığı makineyi oynuyorsun!';
   }
   function sayiEkle(d) {
-    var hedef = aktif === 'giris' ? giris : tahmin;
-    if (hedef.length >= N) { mesaj(aktif === 'giris' ? 'mMsg' : 'sMsg', 'Üç sayı doldu! Çalıştır ya da Sil.'); return; }
+    var hedef = aktif === 'yap' ? yap.sayilar : (aktif === 'giris' ? giris : tahmin);
+    var lim = aktif === 'yap' ? yap.n : L.n;
+    if (hedef.length >= lim) { mesaj(aktif === 'yap' ? 'yMsg' : (aktif === 'giris' ? 'mMsg' : 'sMsg'), 'Kutular doldu! Sil ya da devam et.'); return; }
     hedef.push(d); bip(300 + d * 40, 0.08); cizSlotlar();
   }
   function calistir() {
     if (!giris.length) { mesaj('mMsg', 'Önce makineye bir sayı koy!'); return; }
-    var cikti = machine(giris, seviye); kosu++;
+    var cikti = machine(giris, L); kosu++;
     var mbox = $('mbox'); mbox.classList.remove('go'); void mbox.offsetWidth; mbox.classList.add('go'); bip(520, 0.2);
     var satir = document.createElement('div'); satir.className = 'lrow';
     giris.forEach(function (d) { satir.appendChild(tile(d)); });
@@ -258,24 +432,39 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     }
   }
   function sandikAc() {
-    if (tahmin.length !== N) { mesaj('sMsg', 'Sandık için üç sayı yaz!'); return; }
-    if (solve(bulmaca, seviye, tahmin)) {
-      var s = Math.max(1, stars(kosu) - Math.min(ipucuSayisi, 2));
-      durum.yildiz[seviye] = Math.max(durum.yildiz[seviye] || 0, s); durum.cozuldu[seviye] = true; kaydet();
-      slots($('tahminSlots'), tahmin, ['ok', 'ok', 'ok']);
-      mesaj('sMsg', '🎉 Harikasın! ' + new Array(s + 1).join('⭐') + (seviye < 5 ? ' Sıradaki sandığa geç!' : ' Hepsini çözdün, süpersin!'));
+    if (tahmin.length !== L.n) { mesaj('sMsg', 'Sandık için ' + L.n + ' sayı yaz!'); return; }
+    if (solve(bulmaca, L, tahmin)) {
+      var s = Math.max(1, stars(kosu) - Math.min(ipucuSayisi, 2)), ek = '';
+      slots($('tahminSlots'), tahmin, tahmin.map(function () { return 'ok'; }), L.n);
+      if (mod === 'seviye') {
+        durum.yildiz[L.id] = Math.max(durum.yildiz[L.id] || 0, s); durum.cozuldu[L.id] = true;
+        ek = L.id < LEVELS.length ? ' Sıradaki sandığa geç!' : ' Hepsini çözdün, süpersin!';
+      } else if (mod === 'gunluk') {
+        var t = bugun(), g = durum.gunluk;
+        if (g.bitenTarih !== t) { g.seri = nextStreak(g.son, g.seri, t); g.son = t; g.bitenTarih = t; g.enIyi = Math.max(g.enIyi || 0, g.seri); }
+        ek = ' Seri: 🔥 ' + g.seri;
+        $('banner').textContent = '✅ Bugünkü makineyi çözdün! Seri: 🔥 ' + g.seri + ' · yarın yeni makine var!';
+      }
+      kaydet(); mesaj('sMsg', '🎉 Harikasın! ' + yildizYazi(s) + ek);
       bip(660, 0.15); setTimeout(function () { bip(880, 0.25); }, 160); konfeti(); seviyeCiz();
     } else {
-      var fb = feedback(tahmin, seviye, bulmaca);
-      slots($('tahminSlots'), tahmin, fb.map(function (b) { return b ? 'ok' : 'bad'; }));
+      var fb = feedback(tahmin, L, bulmaca);
+      slots($('tahminSlots'), tahmin, fb.map(function (b) { return b ? 'ok' : 'bad'; }), L.n);
       mesaj('sMsg', 'Neredeyse! Yeşiller doğru. Makine farklı çalıştı, tekrar dene 💪'); bip(200, 0.25);
       setTimeout(function () { tahmin = []; cizSlotlar(); }, 1400);
     }
   }
   function ipucuVer() {
-    if (toplamYildiz() < 1) { mesaj('mMsg', '⭐ İpucu için yıldızın yok. Önce bir sandık aç!'); return; }
-    ipucuSayisi++; durum.harcanan = (durum.harcanan || 0) + 1; kaydet();
-    mesaj('mMsg', '💡 ' + hintText(seviye)); seviyeCiz();
+    if (mod === 'seviye') {
+      if (toplamYildiz() < 1) { mesaj('mMsg', '⭐ İpucu için yıldızın yok. Önce bir sandık aç!'); return; }
+      durum.harcanan = (durum.harcanan || 0) + 1; kaydet();
+    }
+    ipucuSayisi++; mesaj('mMsg', '💡 ' + hintText(L)); seviyeCiz();
+  }
+  function kopyala(metin, id) {
+    function bitti() { mesaj(id, '📋 Kopyalandı!'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(metin).then(bitti, function () { mesaj(id, 'Kopyalanamadı, bağlantıyı elle seç.'); });
+    else mesaj(id, 'Kopyalanamadı, bağlantıyı elle seç.');
   }
 
   function kur() {
@@ -288,11 +477,27 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     }
     $('girisSlots').onclick = function () { aktif = 'giris'; cizSlotlar(); };
     $('tahminSlots').onclick = function () { aktif = 'tahmin'; cizSlotlar(); };
+    $('yapSlots').onclick = function () { aktif = 'yap'; cizSlotlar(); };
     $('sil').onclick = function () { (aktif === 'giris' ? giris : tahmin).pop(); cizSlotlar(); };
+    $('yapSil').onclick = function () { yap.sayilar.pop(); cizSlotlar(); };
+    $('yapUret').onclick = yapUret;
+    $('yapKopyala').onclick = function () { kopyala(yapLink, 'yMsg'); };
+    $('yapDene').onclick = function () { var c = decodeCustom(yapLink.slice(yapLink.indexOf('#'))); if (c) ozelBaslat(c); };
     $('calistir').onclick = calistir; $('ac').onclick = sandikAc; $('ipucu').onclick = ipucuVer;
     $('ses').onclick = function () { sesAcik = !sesAcik; $('ses').textContent = sesAcik ? '🔊' : '🔇'; };
-    $('sifirla').onclick = function () { if (confirm('Tüm yıldızlar silinsin mi?')) { durum = { yildiz: {}, cozuldu: {}, harcanan: 0 }; kaydet(); baslat(1); } };
-    baslat(1);
+    $('sifirla').onclick = function () {
+      if (confirm('Tüm yıldızlar ve seri silinsin mi?')) { durum = { yildiz: {}, cozuldu: {}, harcanan: 0, gunluk: { son: '', seri: 0, enIyi: 0, bitenTarih: '' } }; kaydet(); modGoster('seviye'); baslat(LEVELS[0], 'seviye'); }
+    };
+    document.querySelectorAll('#modlar .tab').forEach(function (b) {
+      b.onclick = function () {
+        var m = b.getAttribute('data-mod');
+        if (m === 'seviye') { modGoster('seviye'); baslat(L && L.pack !== 'ozel' ? L : LEVELS[0], 'seviye'); }
+        else if (m === 'gunluk') gunlukBaslat(); else yapGoster();
+      };
+    });
+    window.addEventListener('hashchange', function () { var c = decodeCustom(location.hash); if (c) ozelBaslat(c); });
+    var c0 = decodeCustom(location.hash);
+    if (c0) ozelBaslat(c0); else { modGoster('seviye'); baslat(LEVELS[0], 'seviye'); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
 })();
